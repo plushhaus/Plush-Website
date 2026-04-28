@@ -1,0 +1,73 @@
+HOW TO ADD PRODUCT PHOTOS
+==========================
+
+WHERE PHOTOS GO
+---------------
+Drop all photo files directly into this folder (/photos).
+The site loads them by filename — no other setup required.
+
+
+FILENAMES IN PRODUCTS.JS
+------------------------
+Each product in /products.js has a "photos" array, e.g.:
+
+    photos: ["park-sectional-walnut-01.jpg"]
+
+The filename in that array MUST match the actual file in this folder
+exactly, including the extension. Match case (lowercase is safest).
+
+
+NAMING CONVENTION
+-----------------
+Use lowercase, dashes only, no spaces or special characters.
+
+Format:  [product-slug]-[number].[ext]
+
+Examples:
+    park-sectional-walnut-01.jpg
+    park-sectional-walnut-02.jpg     <- second photo of same product
+    velvet-lounge-emerald-01.jpg
+    king-platform-bed-01.jpg
+
+The "01", "02" lets you have multiple photos per product. The site
+currently only shows the first photo — extras are saved for when we
+add a product detail page.
+
+
+PHOTO SPECS
+-----------
+- Format: .jpg or .webp (avoid .png unless you need transparency)
+- Aspect ratio: square (1:1) is ideal — site crops to square
+- Minimum size: 800 x 800 px
+- Recommended: 1200 x 1200 px or larger
+- File size: under 500 KB per photo (compress before uploading)
+
+Quick way to compress: drag the photo into https://squoosh.app
+and export as WebP at 80% quality.
+
+
+SHOOTING TIPS
+-------------
+- Natural light, slightly off-axis (not direct sun)
+- Plain background (cream wall, neutral floor)
+- Show the actual condition — if there's a scuff, photo it
+- One overall shot + 2-3 detail shots per piece
+
+
+WHEN A PHOTO IS MISSING
+-----------------------
+The site automatically shows a "Photo coming soon" placeholder for any
+product whose photo file isn't found. Nothing breaks. Add the photo
+later and reload.
+
+
+ADDING A NEW PRODUCT FROM SCRATCH
+---------------------------------
+1. Open /products.js in any text editor
+2. Copy the TEMPLATE block at the top of the PRODUCTS array
+3. Paste it as a new entry, fill in the values
+4. Save the photo to this folder using the filename you put in
+   the photos array
+5. Reload the website
+
+Done.

@@ -1,0 +1,20 @@
+# macOS junk files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor caches
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS dumps
+Thumbs.db
+desktop.ini
+
+# Temporary / backup files
+*.bak
+*.tmp
+*~

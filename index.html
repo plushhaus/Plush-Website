@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Plush Haus — Premium furniture, gently rehomed.</title>
+<meta name="description" content="Overstock and like-new furniture from brands like Albany Park and Lovesac, curated for your home and priced for the real world. Visit our showroom." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --cream-deep: #F2ECE1;
+    --beige: #E8DFD3;
+    --taupe: #8B7355;
+    --terracotta: #C8745A;
+    --terracotta-deep: #A55A42;
+    --ink: #2A2622;
+    --ink-soft: #5A5048;
+    --line: #DDD3C4;
+    --shadow: 0 1px 2px rgba(42, 38, 34, 0.04), 0 8px 24px rgba(42, 38, 34, 0.06);
+    --radius: 4px;
+    --radius-lg: 8px;
+    --max: 1200px;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    z-index: 50;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    gap: 32px;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .logo span { color: var(--terracotta); }
+  .nav-links {
+    display: none;
+    gap: 28px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--terracotta-deep); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--cream); }
+  .btn-link {
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(48px, 10vw, 96px) 0 clamp(48px, 8vw, 80px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6.5vw, 72px);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terracotta);
+  }
+  .hero p.lede {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-visual {
+    aspect-ratio: 5 / 6;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--cream-deep);
+    position: relative;
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust {
+    padding: 32px 0 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--cream-deep);
+  }
+  .trust-label {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .trust-brands {
+    display: flex;
+    gap: clamp(20px, 5vw, 56px);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .trust-brands a, .trust-brands span {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--taupe);
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .trust-brands a:hover { color: var(--ink); }
+  .trust-brands img {
+    height: 28px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    opacity: 0.78;
+    filter: grayscale(0.4);
+    transition: opacity 0.2s, filter 0.2s;
+  }
+  .trust-brands a:hover img { opacity: 1; filter: grayscale(0); }
+  .trust-disclaimer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    opacity: 0.75;
+    font-style: italic;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 16px;
+  }
+
+  /* ---------- SECTION BASE ---------- */
+  section { padding: clamp(64px, 10vw, 112px) 0; }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+    max-width: 640px;
+  }
+  .section-head h2 {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 300;
+  }
+  .section-head h2 em { font-style: italic; color: var(--terracotta); }
+  .section-head p { color: var(--ink-soft); font-size: 17px; }
+
+  /* ---------- CATEGORIES ---------- */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .cat-card {
+    background: var(--cream-deep);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: block;
+  }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .cat-art {
+    aspect-ratio: 4 / 5;
+    background: var(--beige);
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-meta {
+    padding: 20px 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cat-meta h3 {
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .cat-meta span {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .how h2, .how .section-head p { color: var(--cream); }
+  .how .section-head p { color: rgba(250, 247, 242, 0.7); }
+  .how h2 em { color: var(--terracotta); }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 768px) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  }
+  .step {
+    border-top: 1px solid rgba(250, 247, 242, 0.18);
+    padding-top: 24px;
+  }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .step h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .step p { color: rgba(250, 247, 242, 0.72); font-size: 15px; }
+
+  /* ---------- FEATURED ---------- */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 768px) {
+    .featured-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .product {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .product-art {
+    aspect-ratio: 1 / 1;
+    background: var(--cream-deep);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+  }
+  .product-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .product:hover .product-art img { transform: scale(1.03); }
+  .product-art .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream-deep);
+    color: var(--taupe);
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .product-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    z-index: 1;
+  }
+  .product-tag.return { background: var(--taupe); }
+  .product-tag.overstock { background: var(--ink); }
+  .product-tag.showroom { background: var(--terracotta-deep); }
+  .product-cta {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    align-self: flex-start;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .product-cta:hover { color: var(--terracotta); border-color: var(--terracotta); }
+  .product h3 {
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .product-meta {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .product-price {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-family: 'Fraunces', serif;
+  }
+  .price-now { font-size: 22px; color: var(--ink); font-weight: 500; }
+  .price-was { font-size: 15px; color: var(--ink-soft); text-decoration: line-through; }
+
+  /* ---------- WHY ---------- */
+  .why {
+    background: var(--cream-deep);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 768px) {
+    .why-grid { grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  }
+  .why-card {
+    background: var(--cream);
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+  }
+  .why-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    color: var(--terracotta);
+  }
+  .why-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .why-card p { color: var(--ink-soft); font-size: 15px; }
+
+  /* ---------- SHOWROOM ---------- */
+  .showroom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  @media (min-width: 900px) {
+    .showroom-grid { grid-template-columns: 1fr 1.2fr; gap: 48px; }
+  }
+  .showroom-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .showroom-info dl {
+    margin-top: 24px;
+    display: grid;
+    gap: 18px;
+  }
+  .showroom-info dt {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+  }
+  .showroom-info dd {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .showroom-cta { margin-top: 32px; }
+  .map-placeholder {
+    aspect-ratio: 4 / 3;
+    background: var(--cream-deep);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ---------- BOOKING ---------- */
+  .booking { background: var(--cream-deep); }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .booking-grid { grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  }
+  .booking-info dl {
+    display: grid;
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .booking-info dt {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .booking-info dd {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .booking-panel {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    box-shadow: var(--shadow);
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--cream-deep);
+    padding: 4px;
+    border-radius: var(--radius);
+    margin-bottom: 4px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(42,38,34,0.06);
+  }
+  .tab-panel { display: none; padding: 4px; }
+  .tab-panel[data-active="true"] { display: block; }
+  .calendly-inline-widget {
+    min-width: 280px;
+    height: 700px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--terracotta); }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+  }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    padding: 0 0 24px 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 720px;
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band {
+    background: var(--terracotta);
+    color: var(--cream);
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .cta-band p {
+    color: rgba(250, 247, 242, 0.85);
+    margin-bottom: 32px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-band .btn-primary {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .cta-band .btn-primary:hover { background: var(--ink); color: var(--cream); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--ink);
+    color: rgba(250, 247, 242, 0.7);
+    padding: 64px 0 32px;
+    font-size: 14px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  @media (min-width: 768px) {
+    .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+  .foot-brand .logo { color: var(--cream); margin-bottom: 16px; display: block; }
+  .foot-brand p { max-width: 320px; }
+  .foot-col h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cream);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .foot-col ul { list-style: none; display: grid; gap: 10px; }
+  .foot-col a:hover { color: var(--terracotta); }
+  .foot-bottom {
+    border-top: 1px solid rgba(250, 247, 242, 0.12);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">the plush <span>haus</span></a>
+    <ul class="nav-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#book">Visit us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#book" class="btn btn-primary">Book a viewing</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Overstock & like-new furniture</span>
+      <h1>Premium pieces, <em>gently rehomed.</em></h1>
+      <p class="lede">We rescue overstock and lightly used furniture from the brands you already love — then pass the savings to you. Every piece curated, inspected, and ready for its second living room.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-primary">Book a viewing</a>
+        <a href="shop.html" class="btn btn-secondary">Browse the floor</a>
+      </div>
+      <p style="margin-top:20px;font-size:13px;color:var(--ink-soft);">By appointment only · Free 30-min slots · Bring your dimensions</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <!-- Editorial SVG illustration: a warm-lit living-room scene -->
+      <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#EFE5D5"/>
+            <stop offset="1" stop-color="#E2D4BD"/>
+          </linearGradient>
+          <linearGradient id="couchGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C8745A"/>
+            <stop offset="1" stop-color="#A55A42"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C2A782"/>
+            <stop offset="1" stop-color="#A48962"/>
+          </linearGradient>
+        </defs>
+        <!-- Wall -->
+        <rect x="0" y="0" width="500" height="430" fill="url(#wallGrad)"/>
+        <!-- Floor -->
+        <rect x="0" y="430" width="500" height="170" fill="url(#floorGrad)"/>
+        <!-- Window frame -->
+        <rect x="60" y="60" width="160" height="220" fill="#FAF7F2" stroke="#8B7355" stroke-width="3" rx="3"/>
+        <line x1="140" y1="60" x2="140" y2="280" stroke="#8B7355" stroke-width="2"/>
+        <line x1="60" y1="170" x2="220" y2="170" stroke="#8B7355" stroke-width="2"/>
+        <!-- Sun light glow on floor -->
+        <ellipse cx="250" cy="500" rx="220" ry="40" fill="#FAF7F2" opacity="0.35"/>
+        <!-- Wall art -->
+        <rect x="290" y="80" width="140" height="180" fill="#FAF7F2" stroke="#8B7355" stroke-width="2"/>
+        <circle cx="360" cy="160" r="36" fill="#C8745A" opacity="0.85"/>
+        <rect x="320" y="200" width="80" height="40" fill="#2A2622" opacity="0.55"/>
+        <!-- Plant -->
+        <rect x="40" y="380" width="40" height="50" fill="#8B7355" rx="2"/>
+        <path d="M60 380 Q40 320 50 270 Q60 320 60 380 Z" fill="#5A6B45"/>
+        <path d="M60 380 Q80 330 90 290 Q70 340 60 380 Z" fill="#6B7F52"/>
+        <path d="M60 380 Q60 340 60 290" stroke="#5A6B45" stroke-width="3" fill="none"/>
+        <!-- Couch -->
+        <rect x="120" y="370" width="280" height="120" fill="url(#couchGrad)" rx="14"/>
+        <rect x="130" y="340" width="80" height="60" fill="url(#couchGrad)" rx="10"/>
+        <rect x="220" y="340" width="80" height="60" fill="url(#couchGrad)" rx="10"/>
+        <rect x="310" y="340" width="80" height="60" fill="url(#couchGrad)" rx="10"/>
+        <!-- Couch shadow -->
+        <ellipse cx="260" cy="495" rx="160" ry="8" fill="#2A2622" opacity="0.18"/>
+        <!-- Throw pillow -->
+        <rect x="140" y="358" width="44" height="34" fill="#F2ECE1" rx="6"/>
+        <!-- Side table -->
+        <rect x="410" y="420" width="60" height="70" fill="#8B7355" rx="2"/>
+        <!-- Lamp -->
+        <rect x="432" y="350" width="16" height="70" fill="#2A2622"/>
+        <path d="M420 320 L460 320 L450 360 L430 360 Z" fill="#F2ECE1"/>
+        <circle cx="440" cy="345" r="8" fill="#FFE9B8" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ========== TRUST STRIP ========== -->
+<div class="trust">
+  <div class="container">
+    <span class="trust-label">Stocked from brands like</span>
+    <div class="trust-brands">
+      <a href="https://albanypark.com" target="_blank" rel="noopener">
+        <img src="logos/albanypark.svg" alt="Albany Park" onerror="this.outerHTML='Albany Park'">
+      </a>
+      <a href="https://lovesac.com" target="_blank" rel="noopener">
+        <img src="logos/lovesac-seeklogo.png" alt="Lovesac" onerror="this.outerHTML='Lovesac'">
+      </a>
+      <a href="https://westelm.com" target="_blank" rel="noopener">
+        <img src="logos/westlelm.svg" alt="West Elm" onerror="this.outerHTML='West Elm'">
+      </a>
+      <a href="https://castlery.com" target="_blank" rel="noopener">
+        <img src="logos/castlery.svg" alt="Castlery" onerror="this.outerHTML='Castlery'">
+      </a>
+      <a href="https://luluandgeorgia.com" target="_blank" rel="noopener">
+        <img src="logos/lulu%20and%20georgia.svg" alt="Lulu &amp; Georgia" onerror="this.outerHTML='Lulu &amp; Georgia'">
+      </a>
+      <a href="https://article.com" target="_blank" rel="noopener">
+        <img src="logos/article.svg" alt="Article" onerror="this.outerHTML='Article'">
+      </a>
+    </div>
+    <p class="trust-disclaimer">The Plush Haus is an independent reseller and is not affiliated with, endorsed by, or sponsored by the brands listed above. All product names, logos, and brands are property of their respective owners.</p>
+  </div>
+</div>
+
+<!-- ========== CATEGORIES ========== -->
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Shop the haus</span>
+      <h2>Four categories. <em>One floor.</em></h2>
+      <p>Inventory rotates weekly as new pieces come in from our retail partners. What's on the floor today may not be here tomorrow.</p>
+    </div>
+    <div class="cat-grid">
+
+      <a class="cat-card" href="shop.html?cat=couches">
+        <div class="cat-art">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <rect width="200" height="250" fill="#E8DFD3"/>
+            <rect x="20" y="130" width="160" height="80" fill="#C8745A" rx="10"/>
+            <rect x="25" y="105" width="50" height="40" fill="#C8745A" rx="8"/>
+            <rect x="80" y="105" width="40" height="40" fill="#C8745A" rx="8"/>
+            <rect x="125" y="105" width="50" height="40" fill="#C8745A" rx="8"/>
+            <ellipse cx="100" cy="218" rx="92" ry="5" fill="#2A2622" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="cat-meta"><h3>Couches</h3><span>Shop →</span></div>
+      </a>
+
+      <a class="cat-card" href="shop.html?cat=chairs">
+        <div class="cat-art">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <rect width="200" height="250" fill="#E8DFD3"/>
+            <rect x="60" y="80" width="80" height="100" fill="#8B7355" rx="14"/>
+            <rect x="55" y="160" width="90" height="50" fill="#8B7355" rx="6"/>
+            <rect x="60" y="200" width="10" height="20" fill="#5A5048"/>
+            <rect x="130" y="200" width="10" height="20" fill="#5A5048"/>
+            <ellipse cx="100" cy="225" rx="60" ry="4" fill="#2A2622" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="cat-meta"><h3>Chairs</h3><span>Shop →</span></div>
+      </a>
+
+      <a class="cat-card" href="shop.html?cat=tables">
+        <div class="cat-art">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <rect width="200" height="250" fill="#E8DFD3"/>
+            <rect x="30" y="130" width="140" height="14" fill="#A48962" rx="2"/>
+            <rect x="40" y="144" width="6" height="70" fill="#8B7355"/>
+            <rect x="154" y="144" width="6" height="70" fill="#8B7355"/>
+            <circle cx="100" cy="115" r="14" fill="#C8745A"/>
+            <ellipse cx="100" cy="220" rx="70" ry="4" fill="#2A2622" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="cat-meta"><h3>Tables</h3><span>Shop →</span></div>
+      </a>
+
+      <a class="cat-card" href="shop.html?cat=beds">
+        <div class="cat-art">
+          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <rect width="200" height="250" fill="#E8DFD3"/>
+            <rect x="20" y="100" width="160" height="100" fill="#F2ECE1" rx="6"/>
+            <rect x="20" y="80" width="160" height="40" fill="#8B7355" rx="6"/>
+            <rect x="50" y="130" width="40" height="50" fill="#C8745A" rx="4" opacity="0.6"/>
+            <rect x="110" y="130" width="40" height="50" fill="#C8745A" rx="4" opacity="0.6"/>
+            <ellipse cx="100" cy="210" rx="90" ry="4" fill="#2A2622" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="cat-meta"><h3>Beds</h3><span>Shop →</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color: var(--terracotta);">How it works</span>
+      <h2>Retail prices are a <em>choice.</em></h2>
+      <p>The furniture industry overproduces. Customers return barely-used pieces. Showrooms refresh their floor. We turn that into your win.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01 / SOURCE</span>
+        <h3>Brands offload, we step in.</h3>
+        <p>We work directly with retailers like Albany Park and Lovesac to take their overstock, returns, and showroom samples off their hands.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02 / INSPECT</span>
+        <h3>Every piece, hand-checked.</h3>
+        <p>Frames, fabric, hardware, joinery. If it doesn't pass, it doesn't make it onto our floor. Anything with a flaw gets noted up front.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03 / REHOME</span>
+        <h3>Book a viewing. Take it home.</h3>
+        <p>Pick a slot, sit on the real thing, and walk out with it the same day. No three-week shipping windows, no white-glove fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED ========== -->
+<section id="featured">
+  <div class="container">
+    <div class="section-head" style="display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;max-width:none;">
+      <div style="max-width:640px;">
+        <span class="eyebrow">On the floor this week</span>
+        <h2>A few pieces we'd <em>fight you for.</em></h2>
+        <p>One-of-a-kind inventory that moves fast. Book ahead to confirm availability before you drive over.</p>
+      </div>
+      <a href="shop.html" class="btn btn-secondary">See all inventory</a>
+    </div>
+    <div class="featured-grid" id="featured-grid">
+      <!-- Cards rendered by JS from products.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY ========== -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why the haus</span>
+      <h2>Better furniture, <em>better math.</em></h2>
+      <p>You shouldn't have to choose between paying full price for something new or settling for something worn out.</p>
+    </div>
+    <div class="why-grid">
+
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 2v20M5 7l7-5 7 5M5 17l7 5 7-5"/>
+        </svg>
+        <h3>30 – 60% off retail</h3>
+        <p>Real savings on the same pieces — not knockoffs, not lookalikes. The exact furniture from the brands you were already shopping.</p>
+      </div>
+
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M9 12l2 2 4-4M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9z"/>
+        </svg>
+        <h3>Inspected, not &ldquo;as-is&rdquo;</h3>
+        <p>Every couch sat on, every drawer opened, every joint checked. We tell you exactly what we found and price accordingly.</p>
+      </div>
+
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <path d="M9 22V12h6v10"/>
+        </svg>
+        <h3>Take it home today</h3>
+        <p>No four-week lead times. If you love it on the floor, it's yours that afternoon. We help you load it and we deliver locally for a flat fee.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="booking" id="book">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">By appointment only</span>
+      <h2>Pick a slot. <em>See it in person.</em></h2>
+      <p>We're a small team and the floor is curated, not crowded. Booking ahead means you get a quiet showroom and someone who actually knows the inventory.</p>
+    </div>
+
+    <div class="booking-grid">
+
+      <div class="booking-info">
+        <dl>
+          <div>
+            <dt>Showroom</dt>
+            <dd>476 W. Meats Ave<br/>Orange, CA 92865</dd>
+          </div>
+          <div>
+            <dt>Available slots</dt>
+            <dd>7 days a week · By appointment only<br/>30-minute windows</dd>
+          </div>
+          <div>
+            <dt>Talk to a real human</dt>
+            <dd>Text <a href="sms:6267330673" style="color:var(--terracotta);border-bottom:1px solid currentColor;">626.733.0673</a><br/><span style="font-family:'Inter',sans-serif;font-size:14px;color:var(--ink-soft);">No phone tree, no bot. A real person reads every message — text is fastest.</span></dd>
+          </div>
+          <div>
+            <dt>What to bring</dt>
+            <dd>Room dimensions, doorway width, and a tape measure if you have one. We have spares.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="booking-panel">
+        <div class="calendly-inline-widget" data-url="https://calendly.com/theplushhaus/30min?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=c8745a"></div>
+        <noscript><p style="padding:24px;text-align:center;color:var(--ink-soft);font-size:14px;">Booking requires JavaScript. Text <a href="sms:6267330673" style="color:var(--terracotta);">626.733.0673</a> to schedule.</p></noscript>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="products.js"></script>
+<script src="chat-widget.js" defer></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+  (function() {
+    /* ----- Featured product cards ----- */
+    var grid = document.getElementById('featured-grid');
+    var CONDITION_LABEL = {
+      'overstock': 'Overstock',
+      'showroom': 'Showroom sample',
+      'like-new': 'Like new',
+      'return': 'Customer return'
+    };
+    function fmtPrice(n) { return '$' + n.toLocaleString('en-US'); }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
+    function cardHTML(p) {
+      var coverPhoto = (p.photos && p.photos[0]) || '';
+      var photoSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
+      var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
+      var detailUrl = 'product.html?id=' + escapeHtml(p.id);
+      var imgMarkup = photoSrc
+        ? '<img src="' + photoSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
+        : '';
+      return [
+        '<article class="product">',
+          '<a href="' + detailUrl + '" style="display:contents;">',
+            '<div class="product-art">',
+              '<span class="product-tag ' + escapeHtml(p.condition) + '">' + escapeHtml(conditionLabel) + '</span>',
+              imgMarkup,
+              '<div class="placeholder" style="display:' + (photoSrc ? 'none' : 'flex') + ';">Photo coming soon</div>',
+            '</div>',
+            '<h3>' + escapeHtml(p.name) + '</h3>',
+            '<p class="product-meta">' + escapeHtml(p.brand) + ' · ' + escapeHtml(p.dimensions) + '</p>',
+            '<div class="product-price">',
+              '<span class="price-now">' + fmtPrice(p.price) + '</span>',
+              (p.retailPrice ? '<span class="price-was">' + fmtPrice(p.retailPrice) + '</span>' : ''),
+            '</div>',
+          '</a>',
+          '<a href="' + detailUrl + '" class="product-cta">View details →</a>',
+        '</article>'
+      ].join('');
+    }
+    if (grid && window.PRODUCTS) {
+      var featured = window.PRODUCTS.filter(function(p) { return p.featured && p.available !== false; }).slice(0, 3);
+      grid.innerHTML = featured.map(cardHTML).join('');
+    }
+
+    /* (Booking tabs were simplified to a single Calendly embed — no toggle needed.) */
+  })();
+</script>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="container" style="max-width: 880px;">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Answers, before <em>you ask.</em></h2>
+    </div>
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Is this used furniture?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">Some of it. Most of our inventory is overstock (never owned), showroom samples (sat on, never lived with), and customer returns (used briefly, then sent back). We tag every piece with its history so you know exactly what you're getting.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Do you deliver?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">Yes — local delivery within a 30-mile radius for a flat fee, usually next-day. Outside that, we can arrange a regional carrier at cost. You're also welcome to pick up directly from the showroom.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Can I return something if it doesn't fit?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">All sales are final, but we'd rather you measure twice than regret once — bring your dimensions and we'll help you figure out fit before you commit. Floor models can be reserved with a small deposit while you double-check.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          How do prices compare to buying new?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">Generally 30 – 60% off the brand's current retail price. Showroom samples and returns tend to land in the 50%+ range. Overstock that's still sealed in original packaging is closer to 30%.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Why appointment only?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">Two reasons. First, our inventory rotates fast and we want to make sure the piece you came to see is actually still on the floor when you arrive. Second, you get someone's full attention — the history of every piece, the price flexibility, what else just came in. Walk-ins get a much worse version of the same visit.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          What happens after I book?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">You'll get a confirmation email with the address and a calendar invite. The day before, we'll send a quick reminder and confirm the specific piece is still available. If something sells in between, we'll tell you before you drive over and rebook for free.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Do you buy furniture from individuals?
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <p class="faq-a">Not yet. Our inventory comes directly from retail partners. If that changes, we'll announce it on our newsletter — sign up at the bottom of the page.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="cta-band">
+  <div class="container">
+    <h2>New pieces, every Wednesday.</h2>
+    <p>Sign up and we'll send you the week's drop before it hits the floor — first dibs, no spam.</p>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks — you&rsquo;re on the list';" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:440px;margin:0 auto;">
+      <input type="email" required placeholder="your@email.com" style="flex:1;min-width:220px;padding:14px 18px;border-radius:4px;border:none;font-family:inherit;font-size:14px;color:var(--ink);" />
+      <button type="submit" class="btn btn-primary">Notify me</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">the plush <span>haus</span></a>
+        <p>Premium furniture, gently rehomed. Overstock and like-new pieces from the brands you were already shopping.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=couches">Couches</a></li>
+          <li><a href="shop.html?cat=chairs">Chairs</a></li>
+          <li><a href="shop.html?cat=tables">Tables</a></li>
+          <li><a href="shop.html?cat=beds">Beds</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#book">Book a viewing</a></li>
+          <li><a href="#book">Schedule a pickup</a></li>
+          <li><a href="#book">Directions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="mailto:hello@theplushhaus.com">Email us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 The Plush Haus. All rights reserved.</span>
+      <span>Crafted with care · Made for the long haul</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
