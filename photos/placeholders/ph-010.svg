@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="PH-010 sample placeholder">
+  <rect width="800" height="600" fill="#F3F4F6"/>
+  <rect x="24" y="24" width="752" height="552" rx="20" fill="#FFFFFF"/>
+  
+    <rect x="160" y="250" width="480" height="28" rx="6" fill="#4B5563"/>
+    <rect x="190" y="278" width="22" height="150" fill="#9CA3AF"/>
+    <rect x="588" y="278" width="22" height="150" fill="#9CA3AF"/>
+    <rect x="230" y="200" width="90" height="50" rx="8" fill="#9CA3AF"/>
+    <rect x="480" y="200" width="90" height="50" rx="8" fill="#9CA3AF"/>
+    
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6B7280">PH-010 · Natural · sample photo</text>
+</svg>

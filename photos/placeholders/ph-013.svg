@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="PH-013 sample placeholder">
+  <rect width="800" height="600" fill="#F3F4F6"/>
+  <rect x="24" y="24" width="752" height="552" rx="20" fill="#FFFFFF"/>
+  
+    <rect x="250" y="250" width="300" height="150" rx="28" fill="#D6D3D1"/>
+    <rect x="270" y="160" width="260" height="120" rx="24" fill="#D6D3D1"/>
+    <rect x="220" y="260" width="46" height="130" rx="16" fill="#78716C"/>
+    <rect x="534" y="260" width="46" height="130" rx="16" fill="#78716C"/>
+    <rect x="290" y="400" width="16" height="40" rx="4" fill="#3F3A36"/>
+    <rect x="494" y="400" width="16" height="40" rx="4" fill="#3F3A36"/>
+    
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6B7280">PH-013 · Sand · sample photo</text>
+</svg>
