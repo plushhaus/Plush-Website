@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="PH-012 sample placeholder">
+  <rect width="800" height="600" fill="#F3F4F6"/>
+  <rect x="24" y="24" width="752" height="552" rx="20" fill="#FFFFFF"/>
+  
+    <rect x="230" y="250" width="340" height="170" rx="28" fill="#1F2937"/>
+    <rect x="250" y="150" width="300" height="130" rx="24" fill="#1F2937"/>
+    <rect x="200" y="260" width="50" height="150" rx="18" fill="#111827"/>
+    <rect x="550" y="260" width="50" height="150" rx="18" fill="#111827"/>
+    <rect x="270" y="420" width="18" height="36" rx="4" fill="#3F3A36"/>
+    <rect x="512" y="420" width="18" height="36" rx="4" fill="#3F3A36"/>
+    
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6B7280">PH-012 · Black · sample photo</text>
+</svg>

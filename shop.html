@@ -1,496 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shop — The Plush Haus</title>
-<meta name="description" content="Browse The Plush Haus inventory. Overstock and like-new furniture from Albany Park, Lovesac, West Elm, and more. Book a viewing at the showroom." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --cream: #FAF7F2;
-    --cream-deep: #F2ECE1;
-    --beige: #E8DFD3;
-    --taupe: #8B7355;
-    --terracotta: #C8745A;
-    --terracotta-deep: #A55A42;
-    --ink: #2A2622;
-    --ink-soft: #5A5048;
-    --line: #DDD3C4;
-    --shadow: 0 1px 2px rgba(42, 38, 34, 0.04), 0 8px 24px rgba(42, 38, 34, 0.06);
-    --radius: 4px;
-    --radius-lg: 8px;
-    --max: 1200px;
-    --pad: clamp(20px, 5vw, 64px);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--ink);
-    background: var(--cream);
-    line-height: 1.6;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; border: none; background: none; }
-
-  h1, h2, h3, h4 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    color: var(--ink);
-  }
-
-  .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-
-  /* ---------- NAV ---------- */
-  .nav {
-    position: sticky;
-    top: 0;
-    background: rgba(250, 247, 242, 0.92);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid var(--line);
-    z-index: 50;
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 0;
-    gap: 32px;
-  }
-  .logo {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-  }
-  .logo span { color: var(--terracotta); }
-  .nav-links {
-    display: none;
-    gap: 28px;
-    list-style: none;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .nav-links a { color: var(--ink-soft); transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
-  @media (min-width: 768px) {
-    .nav-links { display: flex; }
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: var(--radius);
-    font-size: 14px;
-    font-weight: 500;
-    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
-    white-space: nowrap;
-  }
-  .btn-primary { background: var(--ink); color: var(--cream); }
-  .btn-primary:hover { background: var(--terracotta-deep); transform: translateY(-1px); }
-  .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-  .btn-secondary:hover { background: var(--ink); color: var(--cream); }
-
-  /* ---------- SHOP HEADER ---------- */
-  .shop-header {
-    padding: clamp(48px, 8vw, 88px) 0 32px;
-    text-align: left;
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin-bottom: 16px;
-  }
-  .shop-header h1 {
-    font-size: clamp(40px, 6vw, 64px);
-    font-weight: 300;
-    margin-bottom: 16px;
-  }
-  .shop-header h1 em { font-style: italic; color: var(--terracotta); }
-  .shop-header p {
-    font-size: 17px;
-    color: var(--ink-soft);
-    max-width: 580px;
-    margin-bottom: 8px;
-  }
-  .shop-meta { font-size: 13px; color: var(--ink-soft); }
-
-  /* ---------- FILTERS ---------- */
-  .filter-bar {
-    position: sticky;
-    top: 64px;
-    background: var(--cream);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 16px 0;
-    z-index: 40;
-    margin-bottom: 48px;
-  }
-  .filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .filter-pill {
-    padding: 8px 18px;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
-    background: var(--cream);
-    transition: all 0.15s;
-  }
-  .filter-pill:hover { border-color: var(--ink); color: var(--ink); }
-  .filter-pill[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--cream);
-  }
-  .filter-count {
-    margin-left: auto;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- GRID ---------- */
-  .shop-section { padding-bottom: clamp(64px, 8vw, 96px); }
-  .product-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px 24px;
-  }
-  @media (min-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  .product {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .product-art {
-    aspect-ratio: 1 / 1;
-    background: var(--cream-deep);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    position: relative;
-  }
-  .product-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-  .product:hover .product-art img { transform: scale(1.03); }
-  .product-art .placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--cream-deep);
-    color: var(--taupe);
-    font-family: 'Fraunces', serif;
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .product-tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background: var(--terracotta);
-    color: var(--cream);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 5px 10px;
-    border-radius: 2px;
-    font-weight: 500;
-  }
-  .product-tag.return { background: var(--taupe); }
-  .product-tag.overstock { background: var(--ink); }
-  .product-tag.showroom { background: var(--terracotta-deep); }
-
-  .product h3 {
-    font-size: 19px;
-    font-weight: 500;
-    margin-top: 4px;
-  }
-  .product-meta {
-    color: var(--ink-soft);
-    font-size: 13px;
-  }
-  .product-price {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    font-family: 'Fraunces', serif;
-  }
-  .price-now { font-size: 22px; color: var(--ink); font-weight: 500; }
-  .price-was { font-size: 14px; color: var(--ink-soft); text-decoration: line-through; }
-  .product-cta {
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 2px;
-    align-self: flex-start;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .product-cta:hover { color: var(--terracotta); border-color: var(--terracotta); }
-
-  .empty-state {
-    grid-column: 1 / -1;
-    padding: 64px 24px;
-    text-align: center;
-    color: var(--ink-soft);
-    background: var(--cream-deep);
-    border-radius: var(--radius-lg);
-  }
-  .empty-state h3 {
-    font-size: 24px;
-    margin-bottom: 8px;
-    font-weight: 400;
-  }
-
-  /* ---------- CTA BAND ---------- */
-  .cta-band { background: var(--terracotta); color: var(--cream); text-align: center; padding: 72px 0; }
-  .cta-band h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 300; color: var(--cream); margin-bottom: 12px; }
-  .cta-band p { color: rgba(250, 247, 242, 0.85); margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; }
-  .cta-band .btn { background: var(--cream); color: var(--ink); }
-  .cta-band .btn:hover { background: var(--ink); color: var(--cream); }
-
-  /* ---------- FOOTER ---------- */
-  footer { background: var(--ink); color: rgba(250, 247, 242, 0.7); padding: 64px 0 32px; font-size: 14px; }
-  .foot-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px; }
-  @media (min-width: 768px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-  .foot-brand .logo { color: var(--cream); margin-bottom: 16px; display: block; }
-  .foot-brand p { max-width: 320px; }
-  .foot-col h4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
-    color: var(--cream); margin-bottom: 16px; font-weight: 500;
-  }
-  .foot-col ul { list-style: none; display: grid; gap: 10px; }
-  .foot-col a:hover { color: var(--terracotta); }
-  .foot-bottom {
-    border-top: 1px solid rgba(250, 247, 242, 0.12);
-    padding-top: 24px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    font-size: 13px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Warehouse Inventory | Plush Haus Orange, CA</title>
+  <meta name="description" content="Browse warehouse-direct Costco and open-box furniture in Orange, CA. Filter by sectionals, sofas, recliners, chairs, and condition tier. Text (949) 538-7182 to hold a unit." />
+  <link rel="canonical" href="https://theplushhaus.com/shop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shop Warehouse Inventory | Plush Haus" />
+  <meta property="og:description" content="Live warehouse catalog of Costco and open-box furniture in Orange, CA. Condition badges, whole-dollar prices, and text-to-hold CTAs." />
+  <meta property="og:url" content="https://theplushhaus.com/shop.html" />
+  <meta property="og:image" content="https://theplushhaus.com/photos/warehouse/warehouse-01.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Meta Pixel placeholder: replace YOUR_PIXEL_ID, then uncomment.
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  -->
+  <!-- Google Analytics 4 placeholder: replace G-XXXXXXXXXX, then uncomment.
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
 </head>
-<body>
+<body data-page="shop">
+  <div class="sample-banner">Sample inventory for review — live warehouse units will replace these listings after sync.</div>
 
-<!-- ========== NAV ========== -->
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="index.html" class="logo">the plush <span>haus</span></a>
-    <ul class="nav-links">
-      <li><a href="shop.html" class="active">Shop</a></li>
-      <li><a href="index.html#how">How it works</a></li>
-      <li><a href="index.html#book">Visit us</a></li>
-      <li><a href="index.html#faq">FAQ</a></li>
-    </ul>
-    <a href="index.html#book" class="btn btn-primary">Book a viewing</a>
-  </div>
-</nav>
-
-<!-- ========== HEADER ========== -->
-<header class="shop-header">
-  <div class="container">
-    <span class="eyebrow">The full floor</span>
-    <h1>What's in <em>this week.</em></h1>
-    <p>Inventory rotates as new pieces arrive from our retail partners. Photos are honest — we shoot what's actually on the floor, condition flaws and all.</p>
-    <p class="shop-meta">Found something? Book a viewing to come see it in person before it sells.</p>
-  </div>
-</header>
-
-<!-- ========== FILTER BAR ========== -->
-<div class="filter-bar">
-  <div class="container">
-    <div class="filters" id="filters">
-      <button class="filter-pill" data-cat="all" aria-pressed="true">All</button>
-      <button class="filter-pill" data-cat="couches" aria-pressed="false">Couches</button>
-      <button class="filter-pill" data-cat="chairs" aria-pressed="false">Chairs</button>
-      <button class="filter-pill" data-cat="tables" aria-pressed="false">Tables</button>
-      <button class="filter-pill" data-cat="beds" aria-pressed="false">Beds</button>
-      <span class="filter-count" id="filter-count"></span>
-    </div>
-  </div>
-</div>
-
-<!-- ========== GRID ========== -->
-<section class="shop-section">
-  <div class="container">
-    <div class="product-grid" id="product-grid">
-      <!-- Cards rendered by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ========== CTA BAND ========== -->
-<section class="cta-band">
-  <div class="container">
-    <h2>See something? Come sit on it.</h2>
-    <p>The floor is by appointment only — pick a slot and we'll have your piece set aside when you arrive.</p>
-    <a href="index.html#book" class="btn btn-primary">Book a viewing</a>
-  </div>
-</section>
-
-<!-- ========== FOOTER ========== -->
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a href="index.html" class="logo">the plush <span>haus</span></a>
-        <p>Premium furniture, gently rehomed. Overstock and like-new pieces from the brands you were already shopping.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="shop.html?cat=couches">Couches</a></li>
-          <li><a href="shop.html?cat=chairs">Chairs</a></li>
-          <li><a href="shop.html?cat=tables">Tables</a></li>
-          <li><a href="shop.html?cat=beds">Beds</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Visit</h4>
-        <ul>
-          <li><a href="index.html#book">Book a viewing</a></li>
-          <li><a href="index.html#book">Schedule a pickup</a></li>
-          <li><a href="index.html#book">Directions</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">TikTok</a></li>
-          <li><a href="mailto:hello@theplushhaus.com">Email us</a></li>
-        </ul>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Plush <span>Haus</span></a>
+      <ul class="nav-links">
+        <li><a class="active" href="shop.html">Shop inventory</a></li>
+        <li><a href="index.html#condition">Condition guide</a></li>
+        <li><a href="index.html#warehouse">Warehouse</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-emerald" href="sms:+19495387182">Text (949) 538-7182</a>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>&copy; 2026 The Plush Haus. All rights reserved.</span>
-      <span>Crafted with care · Made for the long haul</span>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="shop.html">Shop inventory</a>
+      <a href="index.html#condition">Condition guide</a>
+      <a href="index.html#warehouse">Warehouse</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:8px;">
+    <div class="container">
+      <span class="eyebrow">Orange warehouse catalog</span>
+      <h1>Shop liquidation units</h1>
+      <p class="lede">Each card is one physical unit. Filter by category and condition, then text the Unit ID to hold it.</p>
+      <p class="inventory-count" id="inventory-count">Loading inventory…</p>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="container filters">
+      <div class="filter-row" role="group" aria-label="Category">
+        <button class="filter-pill" data-filter-cat="All" aria-pressed="true">All</button>
+        <button class="filter-pill" data-filter-cat="Sectionals" aria-pressed="false">Sectionals</button>
+        <button class="filter-pill" data-filter-cat="Sofas" aria-pressed="false">Sofas</button>
+        <button class="filter-pill" data-filter-cat="Recliners" aria-pressed="false">Recliners</button>
+        <button class="filter-pill" data-filter-cat="Chairs" aria-pressed="false">Chairs</button>
+        <button class="filter-pill" data-filter-cat="Other" aria-pressed="false">Other</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Condition">
+        <button class="chip" data-filter-condition="All" aria-pressed="true">All conditions</button>
+        <button class="chip" data-filter-condition="New / Open Box" aria-pressed="false">New / Open Box</button>
+        <button class="chip" data-filter-condition="B-Grade" aria-pressed="false">B-Grade</button>
+        <button class="chip" data-filter-condition="Heavily Worn" aria-pressed="false">Heavily Worn / Clearance</button>
+      </div>
+      <div class="filter-row">
+        <label class="sr-only" for="search-input">Search inventory</label>
+        <input class="search-input" id="search-input" type="search" placeholder="Search units" />
+        <label class="sr-only" for="sort-select">Sort inventory</label>
+        <select class="sort-select" id="sort-select">
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price Low–High</option>
+          <option value="price-desc">Price High–Low</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="sold-toggle" /> Show recently sold</label>
+        <span class="card-meta" id="filter-count"></span>
+      </div>
     </div>
   </div>
-</footer>
 
-<script src="products.js"></script>
-<script src="chat-widget.js" defer></script>
-<script>
-(function() {
-  var grid = document.getElementById('product-grid');
-  var pills = document.querySelectorAll('.filter-pill');
-  var countEl = document.getElementById('filter-count');
+  <section class="shop-section" style="padding-top:0;">
+    <div class="container">
+      <div class="product-grid" id="product-grid" data-inventory-root></div>
+    </div>
+  </section>
 
-  var CONDITION_LABEL = {
-    'overstock': 'Overstock',
-    'showroom': 'Showroom sample',
-    'like-new': 'Like new',
-    'return': 'Customer return'
-  };
+  <section id="condition">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Condition guide</span>
+        <h2>What the badges mean</h2>
+      </div>
+      <div class="condition-grid">
+        <article class="panel">
+          <span class="badge badge-new">New / Open Box</span>
+          <h3>Clean, unused or opened for inspection</h3>
+          <p>Highest condition tier. Packaging may be open. No meaningful wear.</p>
+        </article>
+        <article class="panel">
+          <span class="badge badge-bgrade">B-Grade</span>
+          <h3>Light wear or a minor cosmetic mark</h3>
+          <p>Fully usable. The listing note tells you exactly what we found.</p>
+        </article>
+        <article class="panel">
+          <span class="badge badge-worn">Heavily Worn / Clearance</span>
+          <h3>Visible wear, priced to move</h3>
+          <p>Clearance units with obvious wear. Functional, marked, and discounted.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  function fmtPrice(n) {
-    return '$' + n.toLocaleString('en-US');
-  }
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="index.html" class="logo">Plush <span>Haus</span></a>
+          <p>Warehouse-direct Costco and open-box furniture liquidation in Orange, CA.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html?cat=Sectionals">Sectionals</a></li>
+            <li><a href="shop.html?cat=Sofas">Sofas</a></li>
+            <li><a href="shop.html?cat=Recliners">Recliners</a></li>
+            <li><a href="shop.html?cat=Chairs">Chairs</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Warehouse</h4>
+          <ul>
+            <li>476 W. Meats Ave</li>
+            <li>Orange, CA 92865</li>
+            <li>Cash, Zelle, or Venmo</li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+19495387182">(949) 538-7182</a></li>
+            <li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li>
+            <li><a href="mailto:hello@theplushhaus.com">hello@theplushhaus.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; 2026 Plush Haus. All rights reserved.</span>
+        <span>theplushhaus.com</span>
+      </div>
+    </div>
+  </footer>
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  <div class="mobile-cta">
+    <a class="btn btn-emerald" href="sms:+19495387182">Text us</a>
+    <a class="btn btn-primary" href="tel:+19495387182">Call now</a>
+  </div>
 
-  function cardHTML(p) {
-    var coverPhoto = (p.photos && p.photos[0]) || '';
-    var photoSrc = coverPhoto ? 'photos/' + escapeHtml(coverPhoto) : '';
-    var conditionLabel = CONDITION_LABEL[p.condition] || p.condition;
-    var conditionClass = p.condition;
-
-    var imgMarkup = photoSrc
-      ? '<img src="' + photoSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.parentNode.querySelector(\'.placeholder\').style.display=\'flex\'; this.style.display=\'none\';">'
-      : '';
-
-    var detailUrl = 'product.html?id=' + escapeHtml(p.id);
-    return [
-      '<article class="product" data-cat="' + escapeHtml(p.category) + '">',
-        '<a href="' + detailUrl + '" style="display:contents;">',
-          '<div class="product-art">',
-            '<span class="product-tag ' + escapeHtml(conditionClass) + '">' + escapeHtml(conditionLabel) + '</span>',
-            imgMarkup,
-            '<div class="placeholder" style="display:' + (photoSrc ? 'none' : 'flex') + ';">Photo coming soon</div>',
-          '</div>',
-          '<h3>' + escapeHtml(p.name) + '</h3>',
-          '<p class="product-meta">' + escapeHtml(p.brand) + ' · ' + escapeHtml(p.dimensions) + '</p>',
-          '<div class="product-price">',
-            '<span class="price-now">' + fmtPrice(p.price) + '</span>',
-            (p.retailPrice ? '<span class="price-was">' + fmtPrice(p.retailPrice) + '</span>' : ''),
-          '</div>',
-        '</a>',
-        '<a href="' + detailUrl + '" class="product-cta">View details →</a>',
-      '</article>'
-    ].join('');
-  }
-
-  function render(category) {
-    var items = (window.PRODUCTS || []).filter(function(p) {
-      return p.available !== false && (category === 'all' || p.category === category);
-    });
-    items.sort(function(a, b) {
-      if (a.featured !== b.featured) return a.featured ? -1 : 1;
-      return a.price - b.price;
-    });
-
-    if (items.length === 0) {
-      grid.innerHTML = '<div class="empty-state"><h3>Nothing in this category right now.</h3><p>New pieces arrive every Wednesday. Check back soon or sign up for the drop list.</p></div>';
-    } else {
-      grid.innerHTML = items.map(cardHTML).join('');
-    }
-    countEl.textContent = items.length + (items.length === 1 ? ' piece' : ' pieces');
-  }
-
-  pills.forEach(function(pill) {
-    pill.addEventListener('click', function() {
-      pills.forEach(function(p) { p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
-      var cat = pill.getAttribute('data-cat');
-      render(cat);
-      var url = new URL(window.location);
-      if (cat === 'all') url.searchParams.delete('cat');
-      else url.searchParams.set('cat', cat);
-      history.replaceState({}, '', url);
-    });
-  });
-
-  // Read ?cat= from URL on load
-  var initial = new URLSearchParams(window.location.search).get('cat') || 'all';
-  var initialPill = document.querySelector('.filter-pill[data-cat="' + initial + '"]') || document.querySelector('.filter-pill[data-cat="all"]');
-  pills.forEach(function(p) { p.setAttribute('aria-pressed', p === initialPill ? 'true' : 'false'); });
-  render(initialPill.getAttribute('data-cat'));
-})();
-</script>
-
+  <script src="js/site.js"></script>
 </body>
 </html>

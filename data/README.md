@@ -1,0 +1,33 @@
+# Inventory data
+
+`inventory.json` is the single source of truth for the Plush Haus catalog.
+
+**SAMPLE DATA.** The current file is a clearly marked sample dataset for site review. It is not live warehouse inventory. Replace it with the synced warehouse feed before treating listings as real units.
+
+## Shape
+
+The file is a JSON array. **1 object = 1 physical unit.**
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `unitId` | yes | Unique ID, e.g. `PH-001` |
+| `model` | yes | Display name |
+| `color` | yes | Color name |
+| `category` | yes | `Sectionals`, `Sofas`, `Recliners`, `Chairs`, or `Other` |
+| `condition` | yes | `New / Open Box`, `B-Grade`, or `Heavily Worn` |
+| `price` | yes | Whole dollars, integer |
+| `retailPrice` | no | Whole dollars, integer. Used for the % off retail badge |
+| `conditionNote` | no | Plain-English note shown on the detail view |
+| `status` | yes | `Available`, `Pending`, or `Sold` |
+| `photos` | yes | Array of local image paths. First photo is the cover |
+| `dimensions` | no | Short string |
+| `dateAdded` | yes | `YYYY-MM-DD` |
+| `dateSold` | no | `YYYY-MM-DD` when sold, otherwise `null` |
+
+## Updating a unit
+
+1. Add photos under `/photos`.
+2. Edit the matching object in `inventory.json`.
+3. Save and reload the site. No build step is required.
+
+Keep prices as whole dollars. Do not add DTC brand listings from Loft Theory (Albany Park, Lovesac, Castlery, and similar).
