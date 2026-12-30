@@ -473,6 +473,61 @@ section { padding: 28px 0 48px; }
 .spec-list dt { color: var(--soft); font-weight: 700; }
 .detail-ctas { display: grid; gap: 8px; }
 .detail-ctas .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.price-block { margin: 14px 0; }
+.save-line { color: var(--emerald-deep); font-weight: 800; margin-top: 6px; }
+.product-block { margin-top: 14px; }
+.product-block h2 { font-size: 18px; margin-bottom: 8px; }
+.product-related { padding-top: 8px; }
+.sold-banner {
+  background: #111827;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+}
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  z-index: 2;
+}
+.gallery-nav.prev { left: 10px; }
+.gallery-nav.next { right: 10px; }
+.visit-grid, .about-grid {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .visit-grid, .about-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+.form-grid { display: grid; gap: 12px; }
+.form-grid label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.form-grid input, .form-grid textarea, .form-grid select {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.form-grid textarea { min-height: 110px; resize: vertical; }
+.price-filter {
+  width: 92px;
+  min-height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+}
+.review-card p { color: var(--muted); }
 
 .empty-state, .error-state, .not-found {
   background: var(--surface);

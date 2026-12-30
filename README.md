@@ -9,6 +9,10 @@ Warehouse-direct Costco and open-box furniture liquidation in Orange, CA.
 
 This is a static site. Netlify can publish the repository root with no build step.
 
+Pages: `/` Home, `/shop/` Shop, `/visit/` Book a Visit, `/about/` About, and `/shop/ph-014/` for a unit. Old `product.html?id=PH-014` links still work.
+
+`data/config.json` holds `guaranteeText` (null hides the product-page guarantee block) and `googleReviewUrl` (blank hides the Google review link). `data/reviews.json` starts empty so the reviews section stays hidden until real reviews are added.
+
 ## Sample inventory
 
 `data/inventory.json` currently holds **sample data** for review, plus the first real test listing: `PH-014` Coddle Luke Sofa Chaise - Gray. Each object is one physical unit. See `data/README.md` for the field guide.

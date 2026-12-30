@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://theplushhaus.com/</loc></url>
-  <url><loc>https://theplushhaus.com/shop.html</loc></url>
+  <url><loc>https://theplushhaus.com/shop/</loc></url>
+  <url><loc>https://theplushhaus.com/visit/</loc></url>
+  <url><loc>https://theplushhaus.com/about/</loc></url>
+  <url><loc>https://theplushhaus.com/shop/ph-014/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/orange/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/anaheim/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/irvine/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/santa-ana/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/costa-mesa/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/fullerton/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/tustin/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/villa-park/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/yorba-linda/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/newport-beach/</loc></url>
+  <url><loc>https://theplushhaus.com/oc/huntington-beach/</loc></url>
 </urlset>

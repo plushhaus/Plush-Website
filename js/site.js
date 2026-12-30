@@ -7,7 +7,9 @@
     email: "hello@theplushhaus.com",
     address: "476 W. Meats Ave, Orange, CA 92865",
     maps: "https://maps.google.com/?q=476+W.+Meats+Ave,+Orange,+CA+92865",
-    inventoryUrl: "data/inventory.json"
+    inventoryUrl: "/data/inventory.json",
+    reviewsUrl: "/data/reviews.json",
+    configUrl: "/data/config.json"
   };
 
   var CONDITION_CLASS = {
@@ -26,6 +28,21 @@
     return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
   }
 
+  function assetUrl(path) {
+    if (!path) return path;
+    if (/^https?:/i.test(path) || path.charAt(0) === "/") return path;
+    return "/" + path.replace(/^\.\//, "");
+  }
+
+  function productUrl(unit) {
+    return "/shop/" + encodeURIComponent(String(unit.unitId).toLowerCase()) + "/";
+  }
+
+  function savingsAmount(unit) {
+    if (!unit.retailPrice || unit.retailPrice <= unit.price) return 0;
+    return unit.retailPrice - unit.price;
+  }
+
   function savingsPercent(unit) {
     if (!unit.retailPrice || unit.retailPrice <= unit.price) return 0;
     return Math.round((1 - unit.price / unit.retailPrice) * 100);
@@ -40,50 +57,74 @@
 
   function smsHref(unit) {
     var body = unit
-      ? "Hi, I'm interested in Unit " + unit.unitId + " — " + unit.model + ". Is it still available?"
+      ? "Hi, I want to buy or hold Unit " + unit.unitId + " — " + unit.model + ". Is it still available?"
       : "Hi, I'm interested in current warehouse inventory at Plush Haus.";
     return "sms:" + CONFIG.sms + "?&body=" + encodeURIComponent(body);
   }
 
   function coverPhoto(unit) {
-    return (unit.photos && unit.photos[0]) || "photos/placeholders/ph-001.svg";
+    return assetUrl((unit.photos && unit.photos[0]) || "photos/placeholders/ph-001.svg");
   }
 
-  function loadInventory() {
-    return fetch(CONFIG.inventoryUrl, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("Could not load inventory");
+  function photoList(unit) {
+    var photos = unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
+    return photos.map(assetUrl);
+  }
+
+  function unitIdFromLocation() {
+    var queryId = new URLSearchParams(window.location.search).get("id");
+    if (queryId) return queryId;
+    var match = window.location.pathname.match(/\/shop\/([^/]+)\/?$/i);
+    if (match && match[1] && match[1].toLowerCase() !== "index.html") return decodeURIComponent(match[1]);
+    return null;
+  }
+
+  function findUnit(units, id) {
+    if (!id) return null;
+    var needle = String(id).toLowerCase();
+    return units.find(function (unit) { return String(unit.unitId).toLowerCase() === needle; }) || null;
+  }
+
+  function loadJson(url) {
+    return fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("Could not load " + url);
       return res.json();
     });
   }
 
+  function loadSiteData() {
+    return Promise.all([
+      loadJson(CONFIG.inventoryUrl),
+      loadJson(CONFIG.reviewsUrl).catch(function () { return []; }),
+      loadJson(CONFIG.configUrl).catch(function () { return window.PLUSH_CONFIG || {}; })
+    ]).then(function (parts) {
+      var fileConfig = parts[2] || {};
+      var inline = window.PLUSH_CONFIG || {};
+      return {
+        units: parts[0],
+        reviews: Array.isArray(parts[1]) ? parts[1] : [],
+        config: {
+          guaranteeText: fileConfig.guaranteeText != null ? fileConfig.guaranteeText : inline.guaranteeText,
+          googleReviewUrl: fileConfig.googleReviewUrl || inline.googleReviewUrl || ""
+        }
+      };
+    });
+  }
+
   function counts(units) {
-    var available = units.filter(function (u) { return u.status === "Available"; }).length;
-    var sold = units.filter(function (u) { return u.status === "Sold"; }).length;
-    return { available: available, sold: sold };
+    return {
+      available: units.filter(function (u) { return u.status === "Available"; }).length,
+      sold: units.filter(function (u) { return u.status === "Sold"; }).length
+    };
   }
 
   function cardCtas(unit) {
-    if (unit.status === "Sold") {
-      return [
-        '<div class="card-ctas">',
-          '<a class="btn btn-secondary" href="product.html?id=' + encodeURIComponent(unit.unitId) + '">View sold unit</a>',
-        "</div>"
-      ].join("");
-    }
     return [
       '<div class="card-ctas">',
-        '<a class="btn btn-emerald" href="' + smsHref(unit) + '">Text About This Unit</a>',
-        '<div class="row">',
-          '<a class="btn btn-secondary" href="tel:' + CONFIG.phoneTel + '">Call ' + CONFIG.phoneDisplay + "</a>",
-          '<a class="btn btn-secondary" href="' + CONFIG.instagram + '" target="_blank" rel="noopener">DM @theplushhaus</a>',
-        "</div>",
-        '<a class="btn btn-ghost" href="product.html?id=' + encodeURIComponent(unit.unitId) + '">View unit details →</a>',
+        '<a class="btn btn-emerald" href="' + productUrl(unit) + '">View unit details</a>',
+        '<a class="btn btn-secondary" href="' + smsHref(unit) + '">Text to buy / hold</a>',
       "</div>"
     ].join("");
-  }
-
-  function photoList(unit) {
-    return unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
   }
 
   function cardThumbs(unit) {
@@ -93,22 +134,10 @@
       '<div class="card-thumbs">' +
       photos.map(function (src, i) {
         return (
-          '<button type="button" class="card-thumb" data-photo="' +
-          escapeHtml(src) +
-          '" aria-current="' +
-          (i === 0 ? "true" : "false") +
-          '" aria-label="' +
-          escapeHtml(unit.model) +
-          " photo " +
-          (i + 1) +
-          ' of ' +
-          photos.length +
-          '"><img src="' +
-          escapeHtml(src) +
-          '" alt="' +
-          escapeHtml(unit.model) +
-          " photo " +
-          (i + 1) +
+          '<button type="button" class="card-thumb" data-photo="' + escapeHtml(src) +
+          '" aria-current="' + (i === 0 ? "true" : "false") +
+          '" aria-label="' + escapeHtml(unit.model) + " photo " + (i + 1) + " of " + photos.length +
+          '"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(unit.model) + " photo " + (i + 1) +
           '" loading="lazy"></button>'
         );
       }).join("") +
@@ -135,19 +164,16 @@
 
   function cardHTML(unit) {
     var save = savingsPercent(unit);
-    var sold = unit.status === "Sold";
     var meta = [unit.unitId, unit.brand, unit.color, unit.type || unit.category].filter(Boolean).join(" · ");
     return [
       '<article class="card" data-unit="' + escapeHtml(unit.unitId) + '">',
-        '<a class="card-media" href="product.html?id=' + encodeURIComponent(unit.unitId) + '">',
+        '<a class="card-media" href="' + productUrl(unit) + '">',
           '<div class="card-badges">',
             conditionBadge(unit),
             unit.status === "Pending" ? '<span class="badge badge-pending">Pending</span>' : "",
-            sold ? '<span class="badge badge-sold">Recently Sold</span>' : "",
             save ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
           "</div>",
-          '<img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model + " in " + unit.color) + '" loading="lazy">',
-          sold ? '<div class="sold-overlay">Sold</div>' : "",
+          '<img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model) + '" loading="lazy">',
         "</a>",
         cardThumbs(unit),
         '<div class="card-body">',
@@ -166,9 +192,12 @@
   function applyFilters(units, state) {
     var q = (state.search || "").trim().toLowerCase();
     return units.filter(function (unit) {
-      if (!state.showSold && unit.status === "Sold") return false;
+      if (unit.status === "Sold") return false;
       if (state.category !== "All" && unit.category !== state.category) return false;
+      if (state.type !== "All" && (unit.type || unit.category) !== state.type) return false;
       if (state.condition !== "All" && (unit.hideConditionBadge || unit.condition !== state.condition)) return false;
+      if (state.minPrice !== "" && unit.price < Number(state.minPrice)) return false;
+      if (state.maxPrice !== "" && unit.price > Number(state.maxPrice)) return false;
       if (!q) return true;
       var hay = [unit.unitId, unit.model, unit.brand, unit.color, unit.category, unit.type, unit.costcoItem, unit.condition, unit.conditionNote]
         .join(" ")
@@ -184,7 +213,41 @@
   function renderCount(el, units) {
     if (!el) return;
     var c = counts(units);
-    el.textContent = c.available + " Available · " + c.sold + " Recently Sold";
+    el.textContent = c.available + " Available";
+  }
+
+  function reviewCard(review) {
+    return [
+      '<article class="panel review-card">',
+        review.rating ? '<p class="card-meta">' + escapeHtml(String(review.rating)) + " / 5</p>" : "",
+        "<p>" + escapeHtml(review.text || review.quote || "") + "</p>",
+        review.name ? '<p class="card-meta">' + escapeHtml(review.name) + "</p>" : "",
+      "</article>"
+    ].join("");
+  }
+
+  function renderReviews(reviews, config, compact) {
+    var section = document.getElementById("reviews-section");
+    var grid = document.getElementById("reviews-grid");
+    var google = document.getElementById("google-review-link");
+    var usable = (reviews || []).filter(function (review) {
+      return review && (review.text || review.quote);
+    });
+    if (google) {
+      if (config.googleReviewUrl) {
+        google.hidden = false;
+        google.href = config.googleReviewUrl;
+      } else {
+        google.hidden = true;
+      }
+    }
+    if (!section || !grid) return;
+    if (!usable.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    grid.innerHTML = usable.slice(0, compact ? 2 : usable.length).map(reviewCard).join("");
   }
 
   function initNav() {
@@ -197,32 +260,49 @@
     });
   }
 
-  function initHome(units) {
-    renderCount(document.getElementById("inventory-count"), units);
+  function initHome(data) {
+    renderCount(document.getElementById("inventory-count"), data.units);
     var grid = document.getElementById("featured-grid");
-    if (!grid) return;
-    var featured = units
-      .filter(function (u) { return u.status === "Available"; })
-      .slice(0, 6);
-    grid.innerHTML = featured.map(cardHTML).join("");
-    bindCardGalleries(grid);
+    if (grid) {
+      var featured = data.units.filter(function (u) { return u.status === "Available"; }).slice(0, 6);
+      grid.innerHTML = featured.map(cardHTML).join("");
+      bindCardGalleries(grid);
+    }
+    renderReviews(data.reviews, data.config, false);
   }
 
-  function initShop(units) {
+  function fillTypeOptions(units) {
+    var select = document.getElementById("type-select");
+    if (!select) return;
+    var types = [];
+    units.forEach(function (unit) {
+      if (unit.status === "Sold") return;
+      var type = unit.type || unit.category;
+      if (type && types.indexOf(type) === -1) types.push(type);
+    });
+    types.sort();
+    select.innerHTML = '<option value="All">All types</option>' + types.map(function (type) {
+      return '<option value="' + escapeHtml(type) + '">' + escapeHtml(type) + "</option>";
+    }).join("");
+  }
+
+  function initShop(data) {
     var grid = document.getElementById("product-grid");
     var countEl = document.getElementById("inventory-count");
     var resultEl = document.getElementById("filter-count");
     var state = {
       category: "All",
+      type: "All",
       condition: "All",
       search: "",
       sort: "newest",
-      showSold: false
+      minPrice: "",
+      maxPrice: ""
     };
-
     var params = new URLSearchParams(window.location.search);
     if (params.get("cat")) state.category = params.get("cat");
     if (params.get("condition")) state.condition = params.get("condition");
+    fillTypeOptions(data.units);
 
     function syncPills() {
       document.querySelectorAll("[data-filter-cat]").forEach(function (btn) {
@@ -234,13 +314,11 @@
     }
 
     function render() {
-      renderCount(countEl, units);
-      var items = applyFilters(units, state);
-      if (resultEl) {
-        resultEl.textContent = items.length + (items.length === 1 ? " unit shown" : " units shown");
-      }
+      renderCount(countEl, data.units);
+      var items = applyFilters(data.units, state);
+      if (resultEl) resultEl.textContent = items.length + (items.length === 1 ? " unit shown" : " units shown");
       if (!items.length) {
-        grid.innerHTML = '<div class="empty-state"><h3>No units match those filters.</h3><p>Try another category, condition, or search. Text us if you want first look at the next warehouse load.</p></div>';
+        grid.innerHTML = '<div class="empty-state"><h3>No units match those filters.</h3><p>Try another category, type, condition, or price. Text us if you want first look at the next warehouse load.</p></div>';
         return;
       }
       grid.innerHTML = items.map(cardHTML).join("");
@@ -262,119 +340,176 @@
       });
     });
     var search = document.getElementById("search-input");
-    if (search) {
-      search.addEventListener("input", function () {
-        state.search = search.value;
-        render();
-      });
-    }
+    if (search) search.addEventListener("input", function () { state.search = search.value; render(); });
     var sort = document.getElementById("sort-select");
-    if (sort) {
-      sort.addEventListener("change", function () {
-        state.sort = sort.value;
-        render();
-      });
-    }
-    var soldToggle = document.getElementById("sold-toggle");
-    if (soldToggle) {
-      soldToggle.addEventListener("change", function () {
-        state.showSold = soldToggle.checked;
-        render();
-      });
-    }
+    if (sort) sort.addEventListener("change", function () { state.sort = sort.value; render(); });
+    var typeSelect = document.getElementById("type-select");
+    if (typeSelect) typeSelect.addEventListener("change", function () { state.type = typeSelect.value; render(); });
+    var minPrice = document.getElementById("price-min");
+    var maxPrice = document.getElementById("price-max");
+    if (minPrice) minPrice.addEventListener("input", function () { state.minPrice = minPrice.value; render(); });
+    if (maxPrice) maxPrice.addEventListener("input", function () { state.maxPrice = maxPrice.value; render(); });
 
     syncPills();
     render();
   }
 
-  function detailCtas(unit) {
-    if (unit.status === "Sold") {
-      return [
-        '<div class="detail-ctas">',
-          '<a class="btn btn-primary" href="shop.html">See available units</a>',
-          '<a class="btn btn-secondary" href="' + CONFIG.maps + '" target="_blank" rel="noopener">Warehouse Info / Directions</a>',
-        "</div>"
-      ].join("");
-    }
-    return [
-      '<div class="detail-ctas">',
-        '<a class="btn btn-emerald" href="' + smsHref(unit) + '">Text About This Unit</a>',
-        '<div class="row">',
-          '<a class="btn btn-primary" href="tel:' + CONFIG.phoneTel + '">Call ' + CONFIG.phoneDisplay + "</a>",
-          '<a class="btn btn-secondary" href="' + CONFIG.instagram + '" target="_blank" rel="noopener">DM @theplushhaus</a>',
-        "</div>",
-        '<a class="btn btn-secondary" href="' + CONFIG.maps + '" target="_blank" rel="noopener">Warehouse Info / Directions</a>',
-      "</div>"
-    ].join("");
+  function specRow(label, value) {
+    if (value == null || value === "") return "";
+    var text = Array.isArray(value) ? value.join(", ") : String(value);
+    if (!text) return "";
+    return "<div><dt>" + escapeHtml(label) + "</dt><dd>" + escapeHtml(text) + "</dd></div>";
   }
 
-  function initProduct(units) {
+  function setMeta(name, content, attr) {
+    var selector = attr === "property" ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]';
+    var el = document.querySelector(selector);
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute(attr || "name", name);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
+
+  function bindGallery(root, photos) {
+    var main = document.getElementById("main-photo");
+    var index = 0;
+    function show(next) {
+      index = (next + photos.length) % photos.length;
+      if (main) main.src = photos[index];
+      root.querySelectorAll(".thumb").forEach(function (thumb, i) {
+        thumb.setAttribute("aria-current", i === index ? "true" : "false");
+      });
+    }
+    root.querySelectorAll(".thumb").forEach(function (thumb, i) {
+      thumb.addEventListener("click", function () { show(i); });
+    });
+    var prev = document.getElementById("gallery-prev");
+    var next = document.getElementById("gallery-next");
+    if (prev) prev.addEventListener("click", function () { show(index - 1); });
+    if (next) next.addEventListener("click", function () { show(index + 1); });
+    var startX = 0;
+    var media = root.querySelector(".gallery-main");
+    if (media) {
+      media.addEventListener("touchstart", function (event) {
+        startX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      media.addEventListener("touchend", function (event) {
+        var delta = event.changedTouches[0].clientX - startX;
+        if (Math.abs(delta) < 40) return;
+        show(delta < 0 ? index + 1 : index - 1);
+      }, { passive: true });
+    }
+  }
+
+  function initProduct(data) {
     var root = document.getElementById("product-root");
     if (!root) return;
-    var id = new URLSearchParams(window.location.search).get("id");
-    var unit = units.find(function (u) { return u.unitId === id; });
+    var unit = findUnit(data.units, unitIdFromLocation());
     if (!unit) {
-      root.innerHTML = '<section class="not-found container"><h1>That unit is no longer listed.</h1><p>Inventory moves quickly from the Orange warehouse. Check what is available now.</p><p style="margin-top:16px;"><a class="btn btn-primary" href="shop.html">Browse inventory</a></p></section>';
+      root.innerHTML = '<section class="not-found container"><h1>That unit is no longer listed.</h1><p>Inventory moves quickly from the Orange warehouse. Check what is available now.</p><p style="margin-top:16px;"><a class="btn btn-primary" href="/shop/">Browse inventory</a></p></section>';
       document.title = "Unit not found | Plush Haus";
       return;
     }
 
-    document.title = unit.model + " (" + unit.unitId + ") | Plush Haus Orange, CA";
-    var save = savingsPercent(unit);
-    var photos = unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
+    var priceLabel = formatPrice(unit.price);
+    document.title = unit.model + " for " + priceLabel + " | Orange, CA | Plush Haus";
+    setMeta("description", unit.model + " for " + priceLabel + " at the Plush Haus warehouse in Orange, CA. Text (949) 538-7182 to buy or hold this unit.");
+    setMeta("og:title", unit.model + " for " + priceLabel + " | Orange, CA", "property");
+    setMeta("og:description", unit.model + " for " + priceLabel + " from the Plush Haus warehouse in Orange, CA.", "property");
+
+    var photos = photoList(unit);
+    var save = savingsAmount(unit);
+    var sold = unit.status === "Sold";
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function (src, i) {
           return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(unit.model) + " photo " + (i + 1) + '"></button>';
         }).join("") + "</div>"
       : "";
+    var related = data.units.filter(function (item) {
+      if (item.unitId === unit.unitId || item.status !== "Available") return false;
+      return (item.type || item.category) === (unit.type || unit.category);
+    }).slice(0, 3);
+    var guarantee = data.config.guaranteeText
+      ? '<section class="panel product-block"><h2>Guarantee and returns</h2><p>' + escapeHtml(data.config.guaranteeText) + "</p></section>"
+      : "";
 
     root.innerHTML = [
+      sold ? '<div class="sold-banner">Sold</div>' : "",
       '<section class="detail"><div class="container"><div class="detail-grid">',
         "<div>",
           '<div class="gallery-main">',
             '<div class="card-badges">',
               conditionBadge(unit),
-              unit.status !== "Available" ? '<span class="badge ' + (unit.status === "Sold" ? "badge-sold" : "badge-pending") + '">' + escapeHtml(unit.status) + "</span>" : "",
-              save ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
+              sold ? '<span class="badge badge-sold">Sold</span>' : "",
             "</div>",
+            photos.length > 1 ? '<button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="Previous photo">‹</button>' : "",
             '<img id="main-photo" src="' + escapeHtml(photos[0]) + '" alt="' + escapeHtml(unit.model) + '">',
+            photos.length > 1 ? '<button type="button" class="gallery-nav next" id="gallery-next" aria-label="Next photo">›</button>' : "",
           "</div>",
           thumbs,
         "</div>",
         '<div class="detail-info">',
           '<p class="eyebrow">Unit ' + escapeHtml(unit.unitId) + "</p>",
           "<h1>" + escapeHtml(unit.model) + "</h1>",
-          '<p class="card-meta">' + escapeHtml([unit.brand, unit.color, unit.type || unit.category].filter(Boolean).join(" · ")) + "</p>",
-          '<div class="price-row" style="margin:14px 0;">',
-            '<span class="price-now">' + formatPrice(unit.price) + "</span>",
-            unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + " retail</span>" : "",
+          conditionBadge(unit),
+          '<div class="price-block">',
+            unit.retailPrice ? '<p class="card-meta">Our price</p>' : "",
+            '<div class="price-row">',
+              '<span class="price-now">' + priceLabel + "</span>",
+              unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + " retail</span>" : "",
+            "</div>",
+            save ? '<p class="save-line">You save ' + formatPrice(save) + "</p>" : "",
           "</div>",
           unit.conditionNote ? '<p class="panel">' + escapeHtml(unit.conditionNote) + "</p>" : "",
           '<dl class="spec-list">',
-            unit.brand ? "<div><dt>Brand</dt><dd>" + escapeHtml(unit.brand) + "</dd></div>" : "",
-            unit.type ? "<div><dt>Type</dt><dd>" + escapeHtml(unit.type) + "</dd></div>" : "",
-            unit.costcoItem ? "<div><dt>Costco item</dt><dd>" + escapeHtml(unit.costcoItem) + "</dd></div>" : "",
-            unit.hideConditionBadge ? "" : "<div><dt>Condition</dt><dd>" + escapeHtml(unit.condition) + "</dd></div>",
-            "<div><dt>Status</dt><dd>" + escapeHtml(unit.status) + "</dd></div>",
-            unit.dimensions ? "<div><dt>Dimensions</dt><dd>" + escapeHtml(unit.dimensions) + "</dd></div>" : "",
-            "<div><dt>Pickup</dt><dd>" + escapeHtml(CONFIG.address) + "</dd></div>",
-            "<div><dt>Payment</dt><dd>Cash, Zelle, or Venmo</dd></div>",
+            specRow("Brand", unit.brand),
+            specRow("Type", unit.type),
+            specRow("Costco item", unit.costcoItem),
+            unit.hideConditionBadge ? "" : specRow("Condition", unit.condition),
+            specRow("Dimensions", unit.dimensions),
+            specRow("Materials", unit.materials),
+            specRow("Pieces", unit.pieces),
+            specRow("Seats", unit.seats),
+            specRow("Features", unit.features),
+            specRow("Status", unit.status),
           "</dl>",
-          detailCtas(unit),
-          '<p class="card-meta" style="margin-top:14px;">Warehouse-direct from Orange, CA. Local pickup and OC delivery available. No online checkout yet — text or call to hold this unit.</p>',
+          sold
+            ? '<div class="detail-ctas"><a class="btn btn-primary" href="/shop/">See available units</a></div>'
+            : [
+                '<div class="detail-ctas">',
+                  '<a class="btn btn-emerald" href="' + smsHref(unit) + '">Text to buy / hold</a>',
+                  '<a class="btn btn-primary" href="tel:' + CONFIG.phoneTel + '">Call ' + CONFIG.phoneDisplay + "</a>",
+                "</div>"
+              ].join(""),
+          '<section class="panel product-block">',
+            "<h2>See it in person</h2>",
+            "<p>Not ready to buy online? Visit our warehouse in Orange, CA and see it first.</p>",
+            '<p style="margin-top:12px;"><a class="btn btn-secondary" href="/visit/?unit=' + encodeURIComponent(unit.unitId) + '">Book a visit</a></p>',
+          "</section>",
+          '<section class="panel product-block">',
+            "<h2>Pickup, delivery, and payment</h2>",
+            "<p>Pickup is at our Orange warehouse, 476 W. Meats Ave, Orange, CA 92865. Local delivery is available for an added fee. We accept cash, Zelle, and Venmo.</p>",
+          "</section>",
+          guarantee,
         "</div>",
-      "</div></div></section>"
+      "</div></div></section>",
+      related.length
+        ? '<section class="product-related"><div class="container"><div class="section-head"><h2>More like this</h2></div><div class="product-grid" id="related-grid">' + related.map(cardHTML).join("") + "</div></div></section>"
+        : "",
+      '<section id="reviews-section" class="product-related" hidden><div class="container"><div class="section-head"><h2>What buyers say</h2><p><a id="google-review-link" href="#" hidden>Read Google reviews</a></p></div><div class="condition-grid" id="reviews-grid"></div></div></section>'
     ].join("");
 
-    var main = document.getElementById("main-photo");
-    root.querySelectorAll(".thumb").forEach(function (thumb) {
-      thumb.addEventListener("click", function () {
-        main.src = thumb.getAttribute("data-photo");
-        root.querySelectorAll(".thumb").forEach(function (t) {
-          t.setAttribute("aria-current", t === thumb ? "true" : "false");
-        });
-      });
-    });
+    bindGallery(root, photos);
+    bindCardGalleries(document.getElementById("related-grid"));
+    renderReviews(data.reviews, data.config, true);
+  }
+
+  function initVisit() {
+    var unitField = document.getElementById("visit-items");
+    var unit = new URLSearchParams(window.location.search).get("unit");
+    if (unitField && unit) unitField.value = unit;
   }
 
   function showError(message) {
@@ -386,13 +521,14 @@
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     var page = document.body.getAttribute("data-page");
-    if (!page) return;
-    loadInventory()
-      .then(function (units) {
-        if (!Array.isArray(units)) throw new Error("Inventory file is not a list of units");
-        if (page === "home") initHome(units);
-        if (page === "shop") initShop(units);
-        if (page === "product") initProduct(units);
+    if (page === "visit") initVisit();
+    if (!page || page === "about" || page === "visit" || page === "city") return;
+    loadSiteData()
+      .then(function (data) {
+        if (!Array.isArray(data.units)) throw new Error("Inventory file is not a list of units");
+        if (page === "home") initHome(data);
+        if (page === "shop") initShop(data);
+        if (page === "product") initProduct(data);
       })
       .catch(function (err) {
         showError(err.message || "Unknown error");

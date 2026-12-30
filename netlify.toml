@@ -14,6 +14,16 @@
     Cache-Control = "no-cache"
 
 [[redirects]]
-  from = "/shop"
-  to = "/shop.html"
+  from = "/shop.html"
+  to = "/shop/"
+  status = 301
+
+[[redirects]]
+  from = "/shop/:id"
+  to = "/product.html?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/shop/:id/"
+  to = "/product.html?id=:id"
   status = 200

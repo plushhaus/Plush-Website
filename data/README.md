@@ -24,7 +24,11 @@ The file is a JSON array. **1 object = 1 physical unit.**
 | `conditionNote` | no | Plain-English note shown on the detail view |
 | `status` | yes | `Available`, `Pending`, or `Sold` |
 | `photos` | yes | Array of local image paths. First photo is the cover |
-| `dimensions` | no | Short string |
+| `dimensions` | no | Short string, e.g. W×D×H. Leave blank if unknown |
+| `materials` | no | Materials, only when confirmed |
+| `pieces` | no | Piece count, only when confirmed |
+| `seats` | no | Seat count, only when confirmed |
+| `features` | no | Feature list or short string, only when confirmed |
 | `dateAdded` | yes | `YYYY-MM-DD` |
 | `dateSold` | no | `YYYY-MM-DD` when sold, otherwise `null` |
 
