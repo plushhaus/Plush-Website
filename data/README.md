@@ -2,7 +2,7 @@
 
 `inventory.json` is the single source of truth for the Plush Haus catalog.
 
-**SAMPLE DATA.** The current file is a clearly marked sample dataset for site review. It is not live warehouse inventory. Replace it with the synced warehouse feed before treating listings as real units.
+**SAMPLE DATA plus one real test listing.** Most units are sample data for site review. `PH-014` (Coddle Luke Sleeper Sectional - Gray) is the first real warehouse unit added as a catalog test.
 
 ## Shape
 
@@ -12,7 +12,10 @@ The file is a JSON array. **1 object = 1 physical unit.**
 | --- | --- | --- |
 | `unitId` | yes | Unique ID, e.g. `PH-001` |
 | `model` | yes | Display name |
+| `brand` | no | Source or brand, e.g. `Costco (Coddle)` |
 | `color` | yes | Color name |
+| `type` | no | More specific type, e.g. `Sleeper Sectional` |
+| `costcoItem` | no | Costco item number |
 | `category` | yes | `Sectionals`, `Sofas`, `Recliners`, `Chairs`, or `Other` |
 | `condition` | yes | `New / Open Box`, `B-Grade`, or `Heavily Worn` |
 | `price` | yes | Whole dollars, integer |

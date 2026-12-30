@@ -81,9 +81,55 @@
     ].join("");
   }
 
+  function photoList(unit) {
+    return unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
+  }
+
+  function cardThumbs(unit) {
+    var photos = photoList(unit);
+    if (photos.length < 2) return "";
+    return (
+      '<div class="card-thumbs">' +
+      photos.map(function (src, i) {
+        return (
+          '<button type="button" class="card-thumb" data-photo="' +
+          escapeHtml(src) +
+          '" aria-current="' +
+          (i === 0 ? "true" : "false") +
+          '" aria-label="Photo ' +
+          (i + 1) +
+          ' of ' +
+          photos.length +
+          '"><img src="' +
+          escapeHtml(src) +
+          '" alt="" loading="lazy"></button>'
+        );
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  function bindCardGalleries(root) {
+    (root || document).querySelectorAll(".card").forEach(function (card) {
+      var main = card.querySelector(".card-media img");
+      card.querySelectorAll(".card-thumb").forEach(function (thumb) {
+        thumb.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!main) return;
+          main.src = thumb.getAttribute("data-photo");
+          card.querySelectorAll(".card-thumb").forEach(function (t) {
+            t.setAttribute("aria-current", t === thumb ? "true" : "false");
+          });
+        });
+      });
+    });
+  }
+
   function cardHTML(unit) {
     var save = savingsPercent(unit);
     var sold = unit.status === "Sold";
+    var meta = [unit.unitId, unit.brand, unit.color, unit.type || unit.category].filter(Boolean).join(" · ");
     return [
       '<article class="card" data-unit="' + escapeHtml(unit.unitId) + '">',
         '<a class="card-media" href="product.html?id=' + encodeURIComponent(unit.unitId) + '">',
@@ -96,9 +142,10 @@
           '<img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model + " in " + unit.color) + '" loading="lazy">',
           sold ? '<div class="sold-overlay">Sold</div>' : "",
         "</a>",
+        cardThumbs(unit),
         '<div class="card-body">',
           "<h3>" + escapeHtml(unit.model) + "</h3>",
-          '<p class="card-meta">' + escapeHtml(unit.unitId) + " · " + escapeHtml(unit.color) + " · " + escapeHtml(unit.category) + "</p>",
+          '<p class="card-meta">' + escapeHtml(meta) + "</p>",
           '<div class="price-row">',
             '<span class="price-now">' + formatPrice(unit.price) + "</span>",
             unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + "</span>" : "",
@@ -116,7 +163,7 @@
       if (state.category !== "All" && unit.category !== state.category) return false;
       if (state.condition !== "All" && unit.condition !== state.condition) return false;
       if (!q) return true;
-      var hay = [unit.unitId, unit.model, unit.color, unit.category, unit.condition, unit.conditionNote]
+      var hay = [unit.unitId, unit.model, unit.brand, unit.color, unit.category, unit.type, unit.costcoItem, unit.condition, unit.conditionNote]
         .join(" ")
         .toLowerCase();
       return hay.indexOf(q) !== -1;
@@ -149,9 +196,9 @@
     if (!grid) return;
     var featured = units
       .filter(function (u) { return u.status === "Available"; })
-      .sort(function (a, b) { return String(b.dateAdded).localeCompare(String(a.dateAdded)); })
       .slice(0, 6);
     grid.innerHTML = featured.map(cardHTML).join("");
+    bindCardGalleries(grid);
   }
 
   function initShop(units) {
@@ -190,6 +237,7 @@
         return;
       }
       grid.innerHTML = items.map(cardHTML).join("");
+      bindCardGalleries(grid);
     }
 
     document.querySelectorAll("[data-filter-cat]").forEach(function (btn) {
@@ -289,13 +337,16 @@
         '<div class="detail-info">',
           '<p class="eyebrow">Unit ' + escapeHtml(unit.unitId) + "</p>",
           "<h1>" + escapeHtml(unit.model) + "</h1>",
-          '<p class="card-meta">' + escapeHtml(unit.color) + " · " + escapeHtml(unit.category) + "</p>",
+          '<p class="card-meta">' + escapeHtml([unit.brand, unit.color, unit.type || unit.category].filter(Boolean).join(" · ")) + "</p>",
           '<div class="price-row" style="margin:14px 0;">',
             '<span class="price-now">' + formatPrice(unit.price) + "</span>",
             unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + " retail</span>" : "",
           "</div>",
           unit.conditionNote ? '<p class="panel">' + escapeHtml(unit.conditionNote) + "</p>" : "",
           '<dl class="spec-list">',
+            unit.brand ? "<div><dt>Brand</dt><dd>" + escapeHtml(unit.brand) + "</dd></div>" : "",
+            unit.type ? "<div><dt>Type</dt><dd>" + escapeHtml(unit.type) + "</dd></div>" : "",
+            unit.costcoItem ? "<div><dt>Costco item</dt><dd>" + escapeHtml(unit.costcoItem) + "</dd></div>" : "",
             "<div><dt>Condition</dt><dd>" + escapeHtml(unit.condition) + "</dd></div>",
             "<div><dt>Status</dt><dd>" + escapeHtml(unit.status) + "</dd></div>",
             unit.dimensions ? "<div><dt>Dimensions</dt><dd>" + escapeHtml(unit.dimensions) + "</dd></div>" : "",
