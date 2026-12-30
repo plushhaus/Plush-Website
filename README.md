@@ -11,7 +11,7 @@ This is a static site. Netlify can publish the repository root with no build ste
 
 Pages: `/` Home, `/shop/` Shop, `/visit/` Book a Visit, `/about/` About, and `/shop/ph-014/` for a unit. Old `product.html?id=PH-014` links still work.
 
-`data/config.json` holds `guaranteeText` (null hides the product-page guarantee block) and `googleReviewUrl` (blank hides the Google review link). `data/reviews.json` starts empty so the reviews section stays hidden until real reviews are added.
+`data/config.json` holds `guaranteeText` (the sales-policy line shown on every product page; null hides the block) and `googleReviewUrl` (blank hides the Google review link). `data/reviews.json` starts empty so the reviews section stays hidden until real reviews are added.
 
 ## Sample inventory
 

@@ -432,7 +432,7 @@
       return (item.type || item.category) === (unit.type || unit.category);
     }).slice(0, 3);
     var guarantee = data.config.guaranteeText
-      ? '<section class="panel product-block"><h2>Guarantee and returns</h2><p>' + escapeHtml(data.config.guaranteeText) + "</p></section>"
+      ? '<section class="panel product-block"><h2>Sales policy</h2><p>' + escapeHtml(data.config.guaranteeText) + "</p></section>"
       : "";
 
     root.innerHTML = [
