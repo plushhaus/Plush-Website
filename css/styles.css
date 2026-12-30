@@ -309,9 +309,9 @@ section { padding: 28px 0 48px; }
 }
 .card-thumbs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 8px 10px 0;
-  overflow-x: auto;
 }
 .card-thumb {
   flex: 0 0 52px;
