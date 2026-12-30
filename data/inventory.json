@@ -1,24 +1,24 @@
 [
   {
     "unitId": "PH-014",
-    "model": "Coddle Luke Sleeper Sectional - Gray",
+    "model": "Coddle Luke Sofa Chaise - Gray",
     "brand": "Costco (Coddle)",
     "color": "Gray",
-    "category": "Sectionals",
-    "type": "Sleeper Sectional",
-    "costcoItem": "1862180",
+    "category": "Sofas",
+    "type": "Sofa Chaise",
+    "costcoItem": "1782962",
     "condition": "New / Open Box",
+    "hideConditionBadge": true,
     "price": 600,
-    "retailPrice": 1900,
-    "conditionNote": "Gray sleeper sectional with a pull-out bed and lift-top storage chaise. Pickup at our Orange, CA warehouse or local delivery.",
+    "conditionNote": "Gray sofa chaise with a pull-out bed and lift-top storage chaise. Pickup at our Orange, CA warehouse or local delivery.",
     "status": "Available",
     "photos": [
-      "photos/inventory/coddle-luke-sleeper-gray/01-main.jpg",
-      "photos/inventory/coddle-luke-sleeper-gray/02-front.jpg",
-      "photos/inventory/coddle-luke-sleeper-gray/03-left-angle.jpg",
-      "photos/inventory/coddle-luke-sleeper-gray/04-right-angle.jpg",
-      "photos/inventory/coddle-luke-sleeper-gray/05-bed-open.jpg",
-      "photos/inventory/coddle-luke-sleeper-gray/06-storage-open.jpg"
+      "photos/inventory/coddle-luke-sofa-chaise-gray/01-main.jpg",
+      "photos/inventory/coddle-luke-sofa-chaise-gray/02-front.jpg",
+      "photos/inventory/coddle-luke-sofa-chaise-gray/03-left-angle.jpg",
+      "photos/inventory/coddle-luke-sofa-chaise-gray/04-right-angle.jpg",
+      "photos/inventory/coddle-luke-sofa-chaise-gray/05-bed-open.jpg",
+      "photos/inventory/coddle-luke-sofa-chaise-gray/06-storage-open.jpg"
     ],
     "dateAdded": "2026-12-30",
     "dateSold": null

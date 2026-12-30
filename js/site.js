@@ -31,9 +31,10 @@
     return Math.round((1 - unit.price / unit.retailPrice) * 100);
   }
 
-  function conditionBadge(condition) {
-    var cls = CONDITION_CLASS[condition] || "badge-sold";
-    var label = condition === "Heavily Worn" ? "Heavily Worn / Clearance" : condition;
+  function conditionBadge(unit) {
+    if (!unit || unit.hideConditionBadge || !unit.condition) return "";
+    var cls = CONDITION_CLASS[unit.condition] || "badge-sold";
+    var label = unit.condition === "Heavily Worn" ? "Heavily Worn / Clearance" : unit.condition;
     return '<span class="badge ' + cls + '">' + escapeHtml(label) + "</span>";
   }
 
@@ -96,13 +97,19 @@
           escapeHtml(src) +
           '" aria-current="' +
           (i === 0 ? "true" : "false") +
-          '" aria-label="Photo ' +
+          '" aria-label="' +
+          escapeHtml(unit.model) +
+          " photo " +
           (i + 1) +
           ' of ' +
           photos.length +
           '"><img src="' +
           escapeHtml(src) +
-          '" alt="" loading="lazy"></button>'
+          '" alt="' +
+          escapeHtml(unit.model) +
+          " photo " +
+          (i + 1) +
+          '" loading="lazy"></button>'
         );
       }).join("") +
       "</div>"
@@ -134,7 +141,7 @@
       '<article class="card" data-unit="' + escapeHtml(unit.unitId) + '">',
         '<a class="card-media" href="product.html?id=' + encodeURIComponent(unit.unitId) + '">',
           '<div class="card-badges">',
-            conditionBadge(unit.condition),
+            conditionBadge(unit),
             unit.status === "Pending" ? '<span class="badge badge-pending">Pending</span>' : "",
             sold ? '<span class="badge badge-sold">Recently Sold</span>' : "",
             save ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
@@ -161,7 +168,7 @@
     return units.filter(function (unit) {
       if (!state.showSold && unit.status === "Sold") return false;
       if (state.category !== "All" && unit.category !== state.category) return false;
-      if (state.condition !== "All" && unit.condition !== state.condition) return false;
+      if (state.condition !== "All" && (unit.hideConditionBadge || unit.condition !== state.condition)) return false;
       if (!q) return true;
       var hay = [unit.unitId, unit.model, unit.brand, unit.color, unit.category, unit.type, unit.costcoItem, unit.condition, unit.conditionNote]
         .join(" ")
@@ -317,7 +324,7 @@
     var photos = unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function (src, i) {
-          return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><img src="' + escapeHtml(src) + '" alt="Photo ' + (i + 1) + '"></button>';
+          return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(unit.model) + " photo " + (i + 1) + '"></button>';
         }).join("") + "</div>"
       : "";
 
@@ -326,7 +333,7 @@
         "<div>",
           '<div class="gallery-main">',
             '<div class="card-badges">',
-              conditionBadge(unit.condition),
+              conditionBadge(unit),
               unit.status !== "Available" ? '<span class="badge ' + (unit.status === "Sold" ? "badge-sold" : "badge-pending") + '">' + escapeHtml(unit.status) + "</span>" : "",
               save ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
             "</div>",
@@ -347,7 +354,7 @@
             unit.brand ? "<div><dt>Brand</dt><dd>" + escapeHtml(unit.brand) + "</dd></div>" : "",
             unit.type ? "<div><dt>Type</dt><dd>" + escapeHtml(unit.type) + "</dd></div>" : "",
             unit.costcoItem ? "<div><dt>Costco item</dt><dd>" + escapeHtml(unit.costcoItem) + "</dd></div>" : "",
-            "<div><dt>Condition</dt><dd>" + escapeHtml(unit.condition) + "</dd></div>",
+            unit.hideConditionBadge ? "" : "<div><dt>Condition</dt><dd>" + escapeHtml(unit.condition) + "</dd></div>",
             "<div><dt>Status</dt><dd>" + escapeHtml(unit.status) + "</dd></div>",
             unit.dimensions ? "<div><dt>Dimensions</dt><dd>" + escapeHtml(unit.dimensions) + "</dd></div>" : "",
             "<div><dt>Pickup</dt><dd>" + escapeHtml(CONFIG.address) + "</dd></div>",

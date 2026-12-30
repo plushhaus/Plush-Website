@@ -11,7 +11,7 @@ This is a static site. Netlify can publish the repository root with no build ste
 
 ## Sample inventory
 
-`data/inventory.json` currently holds **sample data** for review, plus the first real test listing: `PH-014` Coddle Luke Sleeper Sectional - Gray. Each object is one physical unit. See `data/README.md` for the field guide.
+`data/inventory.json` currently holds **sample data** for review, plus the first real test listing: `PH-014` Coddle Luke Sofa Chaise - Gray. Each object is one physical unit. See `data/README.md` for the field guide.
 
 The three Thomasville Tisdale Fabric Sectional listings (`PH-001`, `PH-002`, `PH-003`) show the same model in New / Open Box, B-Grade, and Heavily Worn condition at different whole-dollar prices.
 

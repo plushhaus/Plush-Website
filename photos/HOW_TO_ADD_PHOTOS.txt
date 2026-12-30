@@ -13,7 +13,7 @@ If a photo is missing, replace it before publishing. Do not leave broken image l
 
 REAL LISTING PHOTOS
 -------------------
-The Coddle Luke sleeper photos live in photos/inventory/coddle-luke-sleeper-gray/
+The Coddle Luke sofa chaise photos live in photos/inventory/coddle-luke-sofa-chaise-gray/
 and are listed in display order in data/inventory.json. 01-main.jpg is the card image.
 
 SAMPLE DATA

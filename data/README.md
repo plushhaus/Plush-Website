@@ -2,7 +2,7 @@
 
 `inventory.json` is the single source of truth for the Plush Haus catalog.
 
-**SAMPLE DATA plus one real test listing.** Most units are sample data for site review. `PH-014` (Coddle Luke Sleeper Sectional - Gray) is the first real warehouse unit added as a catalog test.
+**SAMPLE DATA plus one real test listing.** Most units are sample data for site review. `PH-014` (Coddle Luke Sofa Chaise - Gray) is the first real warehouse unit added as a catalog test.
 
 ## Shape
 
@@ -14,7 +14,8 @@ The file is a JSON array. **1 object = 1 physical unit.**
 | `model` | yes | Display name |
 | `brand` | no | Source or brand, e.g. `Costco (Coddle)` |
 | `color` | yes | Color name |
-| `type` | no | More specific type, e.g. `Sleeper Sectional` |
+| `type` | no | More specific type, e.g. `Sofa Chaise` |
+| `hideConditionBadge` | no | `true` hides the condition badge and condition row until condition is confirmed |
 | `costcoItem` | no | Costco item number |
 | `category` | yes | `Sectionals`, `Sofas`, `Recliners`, `Chairs`, or `Other` |
 | `condition` | yes | `New / Open Box`, `B-Grade`, or `Heavily Worn` |
