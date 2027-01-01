@@ -354,7 +354,8 @@ section { padding: 28px 0 48px; }
 .badge-worn { background: var(--coral); color: #fff; }
 .badge-save { background: #ecfdf5; color: var(--emerald-deep); }
 .badge-sold { background: #e5e7eb; color: #374151; }
-.badge-pending { background: #e0e7ff; color: #3730a3; }
+.badge-pending { background: #e5e7eb; color: #374151; }
+.badge-used { background: #ecfdf5; color: #047857; }
 .card-badges {
   position: absolute;
   top: 14px;

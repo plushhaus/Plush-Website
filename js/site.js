@@ -15,8 +15,10 @@
   var CONDITION_CLASS = {
     "New / Open Box": "badge-new",
     "B-Grade": "badge-bgrade",
-    "Heavily Worn": "badge-worn"
+    "Heavily Worn": "badge-worn",
+    "Used - Good": "badge-used"
   };
+  var PLACEHOLDER = "photos/placeholders/photo-coming-soon.svg";
 
   function escapeHtml(str) {
     return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
@@ -25,7 +27,12 @@
   }
 
   function formatPrice(n) {
+    if (n == null || n === "") return "Call for price";
     return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+
+  function hasPrice(unit) {
+    return unit && unit.price != null && unit.price !== "";
   }
 
   function assetUrl(path) {
@@ -39,12 +46,12 @@
   }
 
   function savingsAmount(unit) {
-    if (!unit.retailPrice || unit.retailPrice <= unit.price) return 0;
+    if (!hasPrice(unit) || !unit.retailPrice || unit.retailPrice <= unit.price) return 0;
     return unit.retailPrice - unit.price;
   }
 
   function savingsPercent(unit) {
-    if (!unit.retailPrice || unit.retailPrice <= unit.price) return 0;
+    if (!hasPrice(unit) || !unit.retailPrice || unit.retailPrice <= unit.price) return 0;
     return Math.round((1 - unit.price / unit.retailPrice) * 100);
   }
 
@@ -63,11 +70,11 @@
   }
 
   function coverPhoto(unit) {
-    return assetUrl((unit.photos && unit.photos[0]) || "photos/placeholders/ph-001.svg");
+    return assetUrl((unit.photos && unit.photos[0]) || PLACEHOLDER);
   }
 
   function photoList(unit) {
-    var photos = unit.photos && unit.photos.length ? unit.photos : [coverPhoto(unit)];
+    var photos = unit.photos && unit.photos.length ? unit.photos : [PLACEHOLDER];
     return photos.map(assetUrl);
   }
 
@@ -114,11 +121,19 @@
   function counts(units) {
     return {
       available: units.filter(function (u) { return u.status === "Available"; }).length,
+      pending: units.filter(function (u) { return u.status === "Pending"; }).length,
       sold: units.filter(function (u) { return u.status === "Sold"; }).length
     };
   }
 
   function cardCtas(unit) {
+    if (unit.status === "Pending") {
+      return [
+        '<div class="card-ctas">',
+          '<a class="btn btn-secondary" href="' + productUrl(unit) + '">View unit details</a>',
+        "</div>"
+      ].join("");
+    }
     return [
       '<div class="card-ctas">',
         '<a class="btn btn-emerald" href="' + productUrl(unit) + '">View unit details</a>',
@@ -170,8 +185,8 @@
         '<a class="card-media" href="' + productUrl(unit) + '">',
           '<div class="card-badges">',
             conditionBadge(unit),
-            unit.status === "Pending" ? '<span class="badge badge-pending">Pending</span>' : "",
-            save ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
+            unit.status === "Pending" ? '<span class="badge badge-pending">Sale Pending</span>' : "",
+            save && unit.status !== "Pending" ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
           "</div>",
           '<img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model) + '" loading="lazy">',
         "</a>",
@@ -181,7 +196,7 @@
           '<p class="card-meta">' + escapeHtml(meta) + "</p>",
           '<div class="price-row">',
             '<span class="price-now">' + formatPrice(unit.price) + "</span>",
-            unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + "</span>" : "",
+            hasPrice(unit) && unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + "</span>" : "",
           "</div>",
           cardCtas(unit),
         "</div>",
@@ -193,27 +208,28 @@
     var q = (state.search || "").trim().toLowerCase();
     return units.filter(function (unit) {
       if (unit.status === "Sold") return false;
+      if (unit.status !== "Available" && unit.status !== "Pending") return false;
       if (state.category !== "All" && unit.category !== state.category) return false;
       if (state.type !== "All" && (unit.type || unit.category) !== state.type) return false;
       if (state.condition !== "All" && (unit.hideConditionBadge || unit.condition !== state.condition)) return false;
-      if (state.minPrice !== "" && unit.price < Number(state.minPrice)) return false;
-      if (state.maxPrice !== "" && unit.price > Number(state.maxPrice)) return false;
+      if (state.minPrice !== "" && (!hasPrice(unit) || unit.price < Number(state.minPrice))) return false;
+      if (state.maxPrice !== "" && (!hasPrice(unit) || unit.price > Number(state.maxPrice))) return false;
       if (!q) return true;
       var hay = [unit.unitId, unit.model, unit.brand, unit.color, unit.category, unit.type, unit.costcoItem, unit.condition, unit.conditionNote]
         .join(" ")
         .toLowerCase();
       return hay.indexOf(q) !== -1;
     }).sort(function (a, b) {
-      if (state.sort === "price-asc") return a.price - b.price;
-      if (state.sort === "price-desc") return b.price - a.price;
-      return String(b.dateAdded).localeCompare(String(a.dateAdded));
+      if (state.sort === "price-asc") return (a.price == null ? Infinity : a.price) - (b.price == null ? Infinity : b.price);
+      if (state.sort === "price-desc") return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price);
+      return 0;
     });
   }
 
   function renderCount(el, units) {
     if (!el) return;
     var c = counts(units);
-    el.textContent = c.available + " Available";
+    el.textContent = c.available + " Available · " + c.pending + " Sale Pending";
   }
 
   function reviewCard(review) {
@@ -414,14 +430,15 @@
     }
 
     var priceLabel = formatPrice(unit.price);
-    document.title = unit.model + " for " + priceLabel + " | Orange, CA | Plush Haus";
-    setMeta("description", unit.model + " for " + priceLabel + " at the Plush Haus warehouse in Orange, CA. Text (949) 538-7182 to buy or hold this unit.");
+    document.title = unit.model + (hasPrice(unit) ? " for " + priceLabel : "") + " | Orange, CA | Plush Haus";
+    setMeta("description", unit.model + (hasPrice(unit) ? " for " + priceLabel : "") + " at the Plush Haus warehouse in Orange, CA. Text (949) 538-7182 to buy or hold this unit.");
     setMeta("og:title", unit.model + " for " + priceLabel + " | Orange, CA", "property");
     setMeta("og:description", unit.model + " for " + priceLabel + " from the Plush Haus warehouse in Orange, CA.", "property");
 
     var photos = photoList(unit);
     var save = savingsAmount(unit);
     var sold = unit.status === "Sold";
+    var pending = unit.status === "Pending";
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function (src, i) {
           return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(unit.model) + " photo " + (i + 1) + '"></button>';
@@ -443,6 +460,7 @@
             '<div class="card-badges">',
               conditionBadge(unit),
               sold ? '<span class="badge badge-sold">Sold</span>' : "",
+              pending ? '<span class="badge badge-pending">Sale Pending</span>' : "",
             "</div>",
             photos.length > 1 ? '<button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="Previous photo">‹</button>' : "",
             '<img id="main-photo" src="' + escapeHtml(photos[0]) + '" alt="' + escapeHtml(unit.model) + '">',
@@ -455,10 +473,10 @@
           "<h1>" + escapeHtml(unit.model) + "</h1>",
           conditionBadge(unit),
           '<div class="price-block">',
-            unit.retailPrice ? '<p class="card-meta">Our price</p>' : "",
+            hasPrice(unit) && unit.retailPrice ? '<p class="card-meta">Our price</p>' : "",
             '<div class="price-row">',
               '<span class="price-now">' + priceLabel + "</span>",
-              unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + " retail</span>" : "",
+              hasPrice(unit) && unit.retailPrice ? '<span class="price-was">' + formatPrice(unit.retailPrice) + " retail</span>" : "",
             "</div>",
             save ? '<p class="save-line">You save ' + formatPrice(save) + "</p>" : "",
           "</div>",
@@ -477,6 +495,8 @@
           "</dl>",
           sold
             ? '<div class="detail-ctas"><a class="btn btn-primary" href="/shop/">See available units</a></div>'
+            : pending
+            ? '<div class="detail-ctas"><a class="btn btn-secondary" href="/shop/">Sale pending — see other units</a></div>'
             : [
                 '<div class="detail-ctas">',
                   '<a class="btn btn-emerald" href="' + smsHref(unit) + '">Text to buy / hold</a>',

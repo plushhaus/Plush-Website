@@ -2,7 +2,7 @@
 
 `inventory.json` is the single source of truth for the Plush Haus catalog.
 
-**SAMPLE DATA plus one real test listing.** Most units are sample data for site review. `PH-014` (Coddle Luke Sofa Chaise - Gray) is the first real warehouse unit added as a catalog test.
+This file is the live Plush Haus warehouse catalog. Each object is one physical unit.
 
 ## Shape
 

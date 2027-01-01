@@ -13,11 +13,9 @@ Pages: `/` Home, `/shop/` Shop, `/visit/` Book a Visit, `/about/` About, and `/s
 
 `data/config.json` holds `guaranteeText` (the sales-policy line shown on every product page; null hides the block) and `googleReviewUrl` (blank hides the Google review link). `data/reviews.json` starts empty so the reviews section stays hidden until real reviews are added.
 
-## Sample inventory
+## Inventory
 
-`data/inventory.json` currently holds **sample data** for review, plus the first real test listing: `PH-014` Coddle Luke Sofa Chaise - Gray. Each object is one physical unit. See `data/README.md` for the field guide.
-
-The three Thomasville Tisdale Fabric Sectional listings (`PH-001`, `PH-002`, `PH-003`) show the same model in New / Open Box, B-Grade, and Heavily Worn condition at different whole-dollar prices.
+`data/inventory.json` is the live warehouse catalog. Each object is one physical unit. See `data/README.md` for the field guide. Units with no photos show the `photos/placeholders/photo-coming-soon.svg` placeholder.
 
 ## Local preview
 

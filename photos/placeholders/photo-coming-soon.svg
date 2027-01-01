@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Photo coming soon">
+  <rect width="800" height="600" fill="#F5F7FA"/>
+  <rect x="28" y="28" width="744" height="544" rx="24" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="250" y="168" width="300" height="196" rx="18" fill="#EEF2F7"/>
+  <circle cx="318" cy="228" r="22" fill="#D1D5DB"/>
+  <path d="M270 330 L360 250 L430 310 L490 262 L530 330 Z" fill="#CBD5E1"/>
+  <text x="400" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#111827">Photo coming soon</text>
+  <text x="400" y="472" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#6B7280">Plush Haus warehouse listing</text>
+</svg>
