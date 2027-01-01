@@ -4,12 +4,14 @@ Warehouse-direct Costco and open-box furniture liquidation in Orange, CA.
 
 - Site: [theplushhaus.com](https://theplushhaus.com)
 - Instagram: [@theplushhaus](https://instagram.com/theplushhaus)
-- Call / text: (949) 538-7182
-- Warehouse: 476 W. Meats Ave, Orange, CA 92865
+- Warehouse: Orange, CA — exact address sent once an appointment is confirmed
+- Visits: by appointment only. We're a warehouse, not a showroom.
 
 This is a static site. Netlify can publish the repository root with no build step.
 
 Pages: `/` Home, `/shop/` Shop, `/visit/` Book a Visit, `/about/` About, and `/shop/ph-014/` for a unit. Old `product.html?id=PH-014` links still work.
+
+`js/config.js` holds `MESSENGER_URL`. Paste the Facebook Messenger link there to show the **Message us on Facebook** button. Leave it blank to hide that button and use **Book a visit** instead.
 
 `data/config.json` holds `guaranteeText` (the sales-policy line shown on every product page; null hides the block) and `googleReviewUrl` (blank hides the Google review link). `data/reviews.json` starts empty so the reviews section stays hidden until real reviews are added.
 
