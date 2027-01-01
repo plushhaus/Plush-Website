@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Book a Visit | Plush Haus Warehouse in Orange, CA</title>
-  <meta name="description" content="Book a visit to the Plush Haus warehouse at 476 W. Meats Ave, Orange, CA 92865. By appointment — text us to set a time." />
+  <meta name="description" content="Book a visit to the Plush Haus warehouse in Orange, CA. We're a warehouse, not a showroom. Visits are by appointment only." />
   <link rel="canonical" href="https://theplushhaus.com/visit/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body data-page="visit">
+  <div class="announce" role="note">We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.</div>
   <nav class="nav">
     <div class="container nav-inner">
       <a href="/" class="logo">Plush <span>Haus</span></a>
@@ -23,7 +24,8 @@
         <li><a href="/about/">About</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-emerald" href="sms:+19495387182">Text (949) 538-7182</a>
+        <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+        <a class="btn btn-secondary" href="/visit/">Book a visit</a>
         <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -39,7 +41,7 @@
     <div class="container">
       <span class="eyebrow">Visit our warehouse</span>
       <h1>Book a visit</h1>
-      <p class="lede">Visits to the Orange warehouse are by appointment — text us to set a time. Use the form if you want us to follow up.</p>
+      <p class="lede">We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit. Orange, CA — exact address sent once your appointment is confirmed.</p>
     </div>
   </header>
 
@@ -50,22 +52,22 @@
         <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
         <label>Name <input name="name" type="text" required autocomplete="name" /></label>
         <label>Phone <input name="phone" type="tel" required autocomplete="tel" /></label>
-        <label>Preferred day / time <input name="preferred_time" type="text" placeholder="Example: Saturday afternoon" /></label>
+        <label>Email (optional) <input name="email" type="email" autocomplete="email" /></label>
         <label>Item(s) interested in <input id="visit-items" name="items" type="text" placeholder="Unit ID or model" /></label>
+        <label>Preferred day / time <input name="preferred_time" type="text" placeholder="Example: Saturday afternoon" /></label>
         <label>Notes <textarea name="notes" placeholder="Anything we should know before you visit"></textarea></label>
+        <p class="form-note">We'll confirm by message and send the address.</p>
         <button class="btn btn-emerald" type="submit">Send visit request</button>
       </form>
       <div class="panel">
         <h2>Warehouse</h2>
         <dl class="dl">
-          <div><dt>Address</dt><dd>476 W. Meats Ave<br />Orange, CA 92865</dd></div>
-          <div><dt>Visits</dt><dd>By appointment — text us to set a time</dd></div>
-          <div><dt>Call or text</dt><dd><a href="tel:+19495387182">(949) 538-7182</a></dd></div>
+          <div><dt>Location</dt><dd>Orange, CA — exact address sent once your appointment is confirmed.</dd></div>
+          <div><dt>Visits</dt><dd>We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.</dd></div>
         </dl>
         <div class="hero-ctas">
-          <a class="btn btn-emerald" href="sms:+19495387182">Text us</a>
-          <a class="btn btn-primary" href="tel:+19495387182">Call us</a>
-          <a class="btn btn-secondary" href="https://maps.google.com/?q=476+W.+Meats+Ave,+Orange,+CA+92865" target="_blank" rel="noopener">Map and directions</a>
+          <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+          <a class="btn btn-secondary" href="/shop/">Shop the warehouse</a>
         </div>
       </div>
     </div>
@@ -74,17 +76,17 @@
   <footer>
     <div class="container">
       <div class="foot-grid">
-        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA.</p></div>
+        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA. By appointment only.</p></div>
         <div class="foot-col"><h4>Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/shop/">Shop</a></li><li><a href="/about/">About</a></li></ul></div>
-        <div class="foot-col"><h4>Warehouse</h4><ul><li>476 W. Meats Ave</li><li>Orange, CA 92865</li></ul></div>
-        <div class="foot-col"><h4>Contact</h4><ul><li><a href="tel:+19495387182">(949) 538-7182</a></li></ul></div>
+        <div class="foot-col"><h4>Warehouse</h4><ul><li>Orange, CA — exact address sent once your appointment is confirmed.</li><li>By appointment only</li></ul></div>
+        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a href="/visit/">Book a visit</a></li></ul></div>
       </div>
       <div class="foot-bottom"><span>&copy; 2026 Plush Haus. All rights reserved.</span><span>theplushhaus.com</span></div>
     </div>
   </footer>
   <div class="mobile-cta">
-    <a class="btn btn-emerald" href="sms:+19495387182">Text us</a>
-    <a class="btn btn-primary" href="tel:+19495387182">Call now</a>
+    <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+    <a class="btn btn-primary" href="/visit/">Book a visit</a>
   </div>
   <script src="/js/config.js"></script>
   <script src="/js/site.js"></script>

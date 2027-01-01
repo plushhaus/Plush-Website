@@ -1,16 +1,13 @@
 (function () {
   var CONFIG = {
-    phoneDisplay: "(949) 538-7182",
-    phoneTel: "+19495387182",
-    sms: "+19495387182",
     instagram: "https://instagram.com/theplushhaus",
     email: "hello@theplushhaus.com",
-    address: "476 W. Meats Ave, Orange, CA 92865",
-    maps: "https://maps.google.com/?q=476+W.+Meats+Ave,+Orange,+CA+92865",
     inventoryUrl: "/data/inventory.json",
     reviewsUrl: "/data/reviews.json",
     configUrl: "/data/config.json"
   };
+  var WAREHOUSE_NOTE = "We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.";
+  var ADDRESS_NOTE = "Orange, CA — exact address sent once your appointment is confirmed.";
 
   var CONDITION_CLASS = {
     "New / Open Box": "badge-new",
@@ -62,11 +59,47 @@
     return '<span class="badge ' + cls + '">' + escapeHtml(label) + "</span>";
   }
 
-  function smsHref(unit) {
-    var body = unit
-      ? "Hi, I want to buy or hold Unit " + unit.unitId + " — " + unit.model + ". Is it still available?"
-      : "Hi, I'm interested in current warehouse inventory at Plush Haus.";
-    return "sms:" + CONFIG.sms + "?&body=" + encodeURIComponent(body);
+  function messengerUrl() {
+    var cfg = window.PLUSH_CONFIG || {};
+    return String(cfg.MESSENGER_URL || cfg.messengerUrl || "").trim();
+  }
+
+  function visitHref(unit) {
+    if (unit && unit.unitId) return "/visit/?unit=" + encodeURIComponent(unit.unitId);
+    return "/visit/";
+  }
+
+  function contactButtons(unit) {
+    var msg = messengerUrl();
+    var book = visitHref(unit);
+    if (msg) {
+      return [
+        '<a class="btn btn-emerald" href="' + escapeHtml(msg) + '" target="_blank" rel="noopener">Message us on Facebook</a>',
+        '<a class="btn btn-secondary" href="' + book + '">Book a visit</a>'
+      ].join("");
+    }
+    return '<a class="btn btn-emerald" href="' + book + '">Book a visit</a>';
+  }
+
+  function applyContactCtas() {
+    var msg = messengerUrl();
+    document.querySelectorAll("[data-messenger-btn]").forEach(function (el) {
+      if (msg) {
+        el.hidden = false;
+        el.href = msg;
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+      } else {
+        el.hidden = true;
+        el.removeAttribute("href");
+      }
+    });
+    document.querySelectorAll(".mobile-cta").forEach(function (bar) {
+      var visible = Array.prototype.filter.call(bar.querySelectorAll("a, button"), function (el) {
+        return !el.hidden;
+      });
+      bar.setAttribute("data-count", String(visible.length));
+    });
   }
 
   function coverPhoto(unit) {
@@ -137,7 +170,7 @@
     return [
       '<div class="card-ctas">',
         '<a class="btn btn-emerald" href="' + productUrl(unit) + '">View unit details</a>',
-        '<a class="btn btn-secondary" href="' + smsHref(unit) + '">Text to buy / hold</a>',
+        contactButtons(unit),
       "</div>"
     ].join("");
   }
@@ -334,7 +367,7 @@
       var items = applyFilters(data.units, state);
       if (resultEl) resultEl.textContent = items.length + (items.length === 1 ? " unit shown" : " units shown");
       if (!items.length) {
-        grid.innerHTML = '<div class="empty-state"><h3>No units match those filters.</h3><p>Try another category, type, condition, or price. Text us if you want first look at the next warehouse load.</p></div>';
+        grid.innerHTML = '<div class="empty-state"><h3>No units match those filters.</h3><p>Try another category, type, condition, or price. Book a visit if you want first look at the next warehouse load.</p></div>';
         return;
       }
       grid.innerHTML = items.map(cardHTML).join("");
@@ -431,7 +464,7 @@
 
     var priceLabel = formatPrice(unit.price);
     document.title = unit.model + (hasPrice(unit) ? " for " + priceLabel : "") + " | Orange, CA | Plush Haus";
-    setMeta("description", unit.model + (hasPrice(unit) ? " for " + priceLabel : "") + " at the Plush Haus warehouse in Orange, CA. Text (949) 538-7182 to buy or hold this unit.");
+    setMeta("description", unit.model + (hasPrice(unit) ? " for " + priceLabel : "") + " at the Plush Haus warehouse in Orange, CA. Book an appointment to see this unit.");
     setMeta("og:title", unit.model + " for " + priceLabel + " | Orange, CA", "property");
     setMeta("og:description", unit.model + " for " + priceLabel + " from the Plush Haus warehouse in Orange, CA.", "property");
 
@@ -497,20 +530,17 @@
             ? '<div class="detail-ctas"><a class="btn btn-primary" href="/shop/">See available units</a></div>'
             : pending
             ? '<div class="detail-ctas"><a class="btn btn-secondary" href="/shop/">Sale pending — see other units</a></div>'
-            : [
-                '<div class="detail-ctas">',
-                  '<a class="btn btn-emerald" href="' + smsHref(unit) + '">Text to buy / hold</a>',
-                  '<a class="btn btn-primary" href="tel:' + CONFIG.phoneTel + '">Call ' + CONFIG.phoneDisplay + "</a>",
-                "</div>"
-              ].join(""),
+            : '<div class="detail-ctas">' + contactButtons(unit) + "</div>",
+          '<p class="warehouse-note">' + WAREHOUSE_NOTE + "</p>",
           '<section class="panel product-block">',
             "<h2>See it in person</h2>",
-            "<p>Not ready to buy online? Visit our warehouse in Orange, CA and see it first.</p>",
-            '<p style="margin-top:12px;"><a class="btn btn-secondary" href="/visit/?unit=' + encodeURIComponent(unit.unitId) + '">Book a visit</a></p>',
+            "<p>We're a warehouse, not a showroom. Book an appointment and we'll pull the piece out so you can see it first.</p>",
+            "<p>" + ADDRESS_NOTE + "</p>",
+            '<p style="margin-top:12px;"><a class="btn btn-secondary" href="' + visitHref(unit) + '">Book a visit</a></p>',
           "</section>",
           '<section class="panel product-block">',
             "<h2>Pickup, delivery, and payment</h2>",
-            "<p>Pickup is at our Orange warehouse, 476 W. Meats Ave, Orange, CA 92865. Local delivery is available for an added fee. We accept cash, Zelle, and Venmo.</p>",
+            "<p>Pickup is at our Orange warehouse after your appointment is confirmed. " + ADDRESS_NOTE + " Local delivery is available for an added fee. We accept cash, Zelle, and Venmo.</p>",
           "</section>",
           guarantee,
         "</div>",
@@ -528,8 +558,13 @@
 
   function initVisit() {
     var unitField = document.getElementById("visit-items");
-    var unit = new URLSearchParams(window.location.search).get("unit");
-    if (unitField && unit) unitField.value = unit;
+    var unitId = new URLSearchParams(window.location.search).get("unit");
+    if (!unitField || !unitId) return;
+    unitField.value = unitId;
+    loadJson(CONFIG.inventoryUrl).then(function (units) {
+      var unit = findUnit(units, unitId);
+      if (unit) unitField.value = unit.unitId + " — " + unit.model;
+    }).catch(function () {});
   }
 
   function showError(message) {
@@ -540,6 +575,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
+    applyContactCtas();
     var page = document.body.getAttribute("data-page");
     if (page === "visit") initVisit();
     if (!page || page === "about" || page === "visit" || page === "city") return;

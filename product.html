@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unit details | Plush Haus Orange, CA</title>
-  <meta name="description" content="View a warehouse unit at Plush Haus in Orange, CA. Text (949) 538-7182 to buy or hold it." />
+  <meta name="description" content="View a warehouse unit at Plush Haus in Orange, CA. Book an appointment to see it. We're a warehouse, not a showroom." />
   <meta property="og:type" content="product" />
   <meta property="og:title" content="Warehouse unit | Plush Haus" />
-  <meta property="og:description" content="Warehouse-direct furniture unit from Plush Haus in Orange, CA." />
+  <meta property="og:description" content="Warehouse-direct furniture unit from Plush Haus in Orange, CA. Visits by appointment only." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body data-page="product">
+  <div class="announce" role="note">We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.</div>
   <nav class="nav">
     <div class="container nav-inner">
       <a href="/" class="logo">Plush <span>Haus</span></a>
@@ -25,7 +26,8 @@
         <li><a href="/about/">About</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-emerald" href="sms:+19495387182">Text (949) 538-7182</a>
+        <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+        <a class="btn btn-secondary" href="/visit/">Book a visit</a>
         <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -44,17 +46,17 @@
   <footer>
     <div class="container">
       <div class="foot-grid">
-        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA.</p></div>
+        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA. By appointment only.</p></div>
         <div class="foot-col"><h4>Pages</h4><ul><li><a href="/shop/">Shop</a></li><li><a href="/visit/">Book a Visit</a></li><li><a href="/about/">About</a></li></ul></div>
-        <div class="foot-col"><h4>Warehouse</h4><ul><li>476 W. Meats Ave</li><li>Orange, CA 92865</li></ul></div>
-        <div class="foot-col"><h4>Contact</h4><ul><li><a href="tel:+19495387182">(949) 538-7182</a></li></ul></div>
+        <div class="foot-col"><h4>Warehouse</h4><ul><li>Orange, CA — exact address sent once your appointment is confirmed.</li><li>By appointment only</li></ul></div>
+        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a href="/visit/">Book a visit</a></li></ul></div>
       </div>
       <div class="foot-bottom"><span>&copy; 2026 Plush Haus. All rights reserved.</span><span>theplushhaus.com</span></div>
     </div>
   </footer>
   <div class="mobile-cta">
-    <a class="btn btn-emerald" href="sms:+19495387182">Text us</a>
-    <a class="btn btn-primary" href="tel:+19495387182">Call now</a>
+    <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+    <a class="btn btn-primary" href="/visit/">Book a visit</a>
   </div>
   <script src="/js/config.js"></script>
   <script src="/js/site.js"></script>
