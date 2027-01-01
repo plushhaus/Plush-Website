@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop the Warehouse | Plush Haus Orange, CA</title>
+  <meta name="description" content="Shop available warehouse units in Orange, CA. Filter by category, type, condition, and price. Text (949) 538-7182 to hold a unit." />
+  <link rel="canonical" href="https://theplushhaus.com/shop/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="shop">
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">Plush <span>Haus</span></a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a class="active" href="/shop/">Shop</a></li>
+        <li><a href="/visit/">Book a Visit</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-emerald" href="sms:+19495387182">Text (949) 538-7182</a>
+        <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="/">Home</a>
+      <a href="/shop/">Shop</a>
+      <a href="/visit/">Book a Visit</a>
+      <a href="/about/">About</a>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:8px;">
+    <div class="container">
+      <span class="eyebrow">Orange warehouse catalog</span>
+      <h1>Shop the warehouse</h1>
+      <p class="lede">Each card is one physical unit. Filter by category, type, condition, and price, then open the unit page.</p>
+      <p class="inventory-count" id="inventory-count">Loading inventory…</p>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="container filters">
+      <div class="filter-row" role="group" aria-label="Category">
+        <button class="filter-pill" data-filter-cat="All" aria-pressed="true">All</button>
+        <button class="filter-pill" data-filter-cat="Sectionals" aria-pressed="false">Sectionals</button>
+        <button class="filter-pill" data-filter-cat="Sofas" aria-pressed="false">Sofas</button>
+        <button class="filter-pill" data-filter-cat="Recliners" aria-pressed="false">Recliners</button>
+        <button class="filter-pill" data-filter-cat="Chairs" aria-pressed="false">Chairs</button>
+        <button class="filter-pill" data-filter-cat="Other" aria-pressed="false">Other</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Condition">
+        <button class="chip" data-filter-condition="All" aria-pressed="true">All conditions</button>
+        <button class="chip" data-filter-condition="New / Open Box" aria-pressed="false">New / Open Box</button>
+        <button class="chip" data-filter-condition="B-Grade" aria-pressed="false">B-Grade</button>
+        <button class="chip" data-filter-condition="Heavily Worn" aria-pressed="false">Heavily Worn / Clearance</button>
+        <button class="chip" data-filter-condition="Used - Good" aria-pressed="false">Used - Good</button>
+      </div>
+      <div class="filter-row">
+        <label class="sr-only" for="search-input">Search inventory</label>
+        <input class="search-input" id="search-input" type="search" placeholder="Search units" />
+        <label class="sr-only" for="type-select">Filter by type</label>
+        <select class="sort-select" id="type-select"><option value="All">All types</option></select>
+        <label class="sr-only" for="price-min">Minimum price</label>
+        <input class="price-filter" id="price-min" type="number" min="0" step="1" placeholder="Min $" />
+        <label class="sr-only" for="price-max">Maximum price</label>
+        <input class="price-filter" id="price-max" type="number" min="0" step="1" placeholder="Max $" />
+        <label class="sr-only" for="sort-select">Sort inventory</label>
+        <select class="sort-select" id="sort-select">
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price Low–High</option>
+          <option value="price-desc">Price High–Low</option>
+        </select>
+        <span class="card-meta" id="filter-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="shop-section" style="padding-top:0;">
+    <div class="container">
+      <div class="product-grid" id="product-grid" data-inventory-root></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA.</p></div>
+        <div class="foot-col"><h4>Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/visit/">Book a Visit</a></li><li><a href="/about/">About</a></li></ul></div>
+        <div class="foot-col"><h4>Warehouse</h4><ul><li>476 W. Meats Ave</li><li>Orange, CA 92865</li></ul></div>
+        <div class="foot-col"><h4>Contact</h4><ul><li><a href="tel:+19495387182">(949) 538-7182</a></li><li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>&copy; 2026 Plush Haus. All rights reserved.</span><span>theplushhaus.com</span></div>
+    </div>
+  </footer>
+  <div class="mobile-cta">
+    <a class="btn btn-emerald" href="sms:+19495387182">Text us</a>
+    <a class="btn btn-primary" href="tel:+19495387182">Call now</a>
+  </div>
+  <script src="/js/config.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
