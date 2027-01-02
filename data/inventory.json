@@ -376,10 +376,12 @@
     "price": 1000,
     "status": "Available",
     "photos": [
-      "photos/inventory/tisdale-gray/01-main.jpg",
-      "photos/inventory/tisdale-gray/02-warehouse.jpg",
-      "photos/inventory/tisdale-gray/03-warehouse.jpg",
-      "photos/inventory/tisdale-gray/04-warehouse.jpg"
+      "photos/inventory/tisdale-gray/new-01-main.jpg",
+      "photos/inventory/tisdale-gray/new-02-left-angle.jpg",
+      "photos/inventory/tisdale-gray/new-04-left-angle-ottoman.jpg",
+      "photos/inventory/tisdale-gray/new-05-pit-front.jpg",
+      "photos/inventory/tisdale-gray/new-06-pit-left-angle.jpg",
+      "photos/inventory/tisdale-gray/new-09-closeup.jpg"
     ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
