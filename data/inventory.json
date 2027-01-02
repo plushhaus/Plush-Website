@@ -350,7 +350,12 @@
     "price": 1800,
     "status": "Pending",
     "photos": [
-      "photos/inventory/sereen-taupe/01-main.jpg",
+      "photos/inventory/sereen-taupe/new-01-main.jpg",
+      "photos/inventory/sereen-taupe/new-02-left-angle.jpg",
+      "photos/inventory/sereen-taupe/new-04-left-angle-ottoman.jpg",
+      "photos/inventory/sereen-taupe/new-05-left-closeup.jpg",
+      "photos/inventory/sereen-taupe/new-06-right-closeup.jpg",
+      "photos/inventory/sereen-taupe/new-08-rear.jpg",
       "photos/inventory/sereen-taupe/02-warehouse.jpg",
       "photos/inventory/sereen-taupe/03-warehouse.jpg",
       "photos/inventory/sereen-taupe/04-warehouse.jpg"
