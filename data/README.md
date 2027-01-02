@@ -18,7 +18,7 @@ The file is a JSON array. **1 object = 1 physical unit.**
 | `hideConditionBadge` | no | `true` hides the condition badge and condition row until condition is confirmed |
 | `costcoItem` | no | Costco item number |
 | `category` | yes | `Sectionals`, `Sofas`, `Recliners`, `Chairs`, or `Other` |
-| `condition` | yes | Preferred new values: `Open-box`, `Light wear`, `Visible wear`. Old values still work: `New / Open Box`, `B-Grade`, `Heavily Worn`, `Used - Good`. Use `Needs Check` or leave blank to hide the grade badge. `hideConditionBadge: true` also hides it. |
+| `condition` | yes | Preferred values: `Grade A`, `Grade B`, `Grade C`, or the full labels `Grade A – Like New`, `Grade B – Excellent`, `Grade C – Good`. Old values still work: `New / Open Box` → A, `B-Grade` and `Used - Good` → B, `Heavily Worn` → C. Use `Needs Check` or leave blank to hide the grade badge. `hideConditionBadge: true` also hides it. |
 | `price` | yes | Whole dollars, integer |
 | `retailPrice` | no | Whole dollars, integer. Used for the % off retail badge |
 | `conditionNote` | no | Plain-English note shown on the detail view |

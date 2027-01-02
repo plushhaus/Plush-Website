@@ -23,9 +23,9 @@ Pages: `/` Home, `/shop/` Shop, `/visit/` Book a Visit, `/about/` About, and `/s
 
 Shop cards and product pages show a grade badge when the unit has a confirmed condition. Old inventory values still work:
 
-- `New / Open Box` or `Open-box` → Open-box
-- `B-Grade`, `Used - Good`, or `Light wear` → Light wear
-- `Heavily Worn` or `Visible wear` → Visible wear
+- `New / Open Box`, `Grade A`, or `Grade A – Like New` → Grade A – Like New
+- `B-Grade`, `Used - Good`, `Grade B`, or `Grade B – Excellent` → Grade B – Excellent
+- `Heavily Worn`, `Grade C`, or `Grade C – Good` → Grade C – Good
 - `Needs Check`, missing, null, or `hideConditionBadge: true` → no grade badge
 
 ## Inventory

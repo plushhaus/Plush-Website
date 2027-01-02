@@ -12,30 +12,39 @@
   var PLACEHOLDER = "photos/placeholders/photo-coming-soon.svg";
 
   var GRADES = {
-    "Open-box": {
-      id: "Open-box",
+    "Grade A – Like New": {
+      id: "Grade A – Like New",
+      short: "Grade A",
       badgeClass: "badge-open",
-      definition: "New or essentially unused. Packaging may be open. No meaningful wear."
+      definition: "Open-box or barely used, with no meaningful wear."
     },
-    "Light wear": {
-      id: "Light wear",
+    "Grade B – Excellent": {
+      id: "Grade B – Excellent",
+      short: "Grade B",
       badgeClass: "badge-light",
-      definition: "Fully usable. A small mark or light use that we note on the listing."
+      definition: "Light use. Any small mark is noted on the listing."
     },
-    "Visible wear": {
-      id: "Visible wear",
+    "Grade C – Good": {
+      id: "Grade C – Good",
+      short: "Grade C",
       badgeClass: "badge-visible",
-      definition: "Clear signs of use. Still functional, and priced for that wear."
+      definition: "Visible wear. Still fully functional, and priced for it."
     }
   };
   var GRADE_ALIASES = {
-    "Open-box": "Open-box",
-    "New / Open Box": "Open-box",
-    "Light wear": "Light wear",
-    "B-Grade": "Light wear",
-    "Visible wear": "Visible wear",
-    "Heavily Worn": "Visible wear",
-    "Used - Good": "Light wear"
+    "Grade A – Like New": "Grade A – Like New",
+    "Grade A": "Grade A – Like New",
+    "New / Open Box": "Grade A – Like New",
+    "Open-box": "Grade A – Like New",
+    "Grade B – Excellent": "Grade B – Excellent",
+    "Grade B": "Grade B – Excellent",
+    "B-Grade": "Grade B – Excellent",
+    "Used - Good": "Grade B – Excellent",
+    "Light wear": "Grade B – Excellent",
+    "Grade C – Good": "Grade C – Good",
+    "Grade C": "Grade C – Good",
+    "Heavily Worn": "Grade C – Good",
+    "Visible wear": "Grade C – Good"
   };
 
   function escapeHtml(str) {
@@ -87,8 +96,8 @@
     return (
       '<button type="button" class="badge badge-grade ' + grade.badgeClass +
       '" data-grade-tip aria-expanded="false" aria-label="' + escapeHtml(grade.id + ". " + grade.definition) + '">' +
-      escapeHtml(grade.id) +
-      '<span class="grade-tip">' + escapeHtml(grade.definition) + "</span></button>"
+      escapeHtml(grade.short) +
+      '<span class="grade-tip"><strong>' + escapeHtml(grade.id) + "</strong><br>" + escapeHtml(grade.definition) + "</span></button>"
     );
   }
 
@@ -353,7 +362,7 @@
       if (state.type !== "All" && (unit.type || unit.category) !== state.type) return false;
       if (state.condition !== "All") {
         var grade = resolveGrade(unit);
-        if (!grade || grade.id !== state.condition) return false;
+        if (!grade || (grade.id !== state.condition && grade.short !== state.condition)) return false;
       }
       if (state.minPrice !== "" && (!hasPrice(unit) || unit.price < Number(state.minPrice))) return false;
       if (state.maxPrice !== "" && (!hasPrice(unit) || unit.price > Number(state.maxPrice))) return false;
@@ -644,7 +653,7 @@
         '<div class="condition-grid" style="margin-top:12px;">',
           Object.keys(GRADES).map(function (key) {
             var grade = GRADES[key];
-            return '<article><span class="badge ' + grade.badgeClass + '">' + escapeHtml(grade.id) + "</span><p style=\"margin-top:8px;\">" + escapeHtml(grade.definition) + "</p></article>";
+            return '<article><span class="badge ' + grade.badgeClass + '">' + escapeHtml(grade.short) + "</span><h3 style=\"margin-top:8px;\">" + escapeHtml(grade.id) + "</h3><p>" + escapeHtml(grade.definition) + "</p></article>";
           }).join(""),
         "</div>",
       "</section>"
