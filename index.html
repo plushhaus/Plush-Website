@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plush Haus | Costco &amp; Brand-Name Couches from Our Orange, CA Warehouse</title>
-  <meta name="description" content="Costco and brand-name couches, open-box and liquidation, 40–70% off retail. We're a warehouse in Orange, CA, not a showroom. Visits are by appointment only." />
+  <title>Plush Haus | Name-Brand Sectionals and Couches in Orange, CA</title>
+  <meta name="description" content="Name-brand sectionals and couches at a big discount off retail, from our Orange, CA warehouse. Visits by appointment only. We're a warehouse, not a showroom." />
   <link rel="canonical" href="https://theplushhaus.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Plush Haus | Warehouse-Direct Couches in Orange, CA" />
-  <meta property="og:description" content="Costco and brand-name couches, open-box and liquidation, sold from our Orange, CA warehouse by appointment." />
+  <meta property="og:description" content="Name-brand sectionals and couches from Costco returns, open-box, and liquidation loads. Orange, CA warehouse. Appointment only." />
   <meta property="og:url" content="https://theplushhaus.com/" />
   <meta property="og:image" content="https://theplushhaus.com/photos/warehouse/warehouse-01.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
   <script type="application/ld+json">
   {
@@ -29,7 +29,6 @@
       "@type": "PostalAddress",
       "addressLocality": "Orange",
       "addressRegion": "CA",
-      "postalCode": "92865",
       "addressCountry": "US"
     },
     "areaServed": ["Orange", "Anaheim", "Irvine", "Santa Ana", "Costa Mesa", "Fullerton", "Tustin", "Villa Park", "Yorba Linda", "Newport Beach", "Huntington Beach"],
@@ -52,7 +51,9 @@
       </ul>
       <div class="nav-cta">
         <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
-        <a class="btn btn-secondary" href="/visit/">Book a visit</a>
+        <a class="btn btn-secondary" data-text-btn hidden>Text us</a>
+        <span class="text-number" data-text-number hidden></span>
+        <a class="btn btn-emerald" href="/visit/">Book a visit</a>
         <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -64,36 +65,94 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Orange, CA warehouse · by appointment only</span>
-        <h1>Costco &amp; brand-name couches, open-box and liquidation, 40–70% off retail.</h1>
-        <p class="lede">We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-emerald" href="/shop/">Shop the warehouse</a>
-          <a class="btn btn-secondary" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
-          <a class="btn btn-secondary" href="/visit/">Book a visit</a>
-        </div>
-        <div class="hero-meta">
-          <span>Orange, CA — exact address sent once your appointment is confirmed.</span>
-          <span>Cash, Zelle, or Venmo</span>
-          <span>Pickup in Orange · delivery for an added fee</span>
-        </div>
+  <header class="hero-bleed" style="--hero-image:url('/photos/warehouse/warehouse-01.jpg')">
+    <div class="container">
+      <span class="eyebrow">Orange County, CA · warehouse by appointment</span>
+      <h1>Name-brand sectionals and couches, at a big discount off retail.</h1>
+      <p class="lede">Costco returns, open-box pieces, and liquidation loads, sold from our Orange warehouse. <span id="hero-save">Priced well below retail when we have the listing number.</span></p>
+      <div class="hero-ctas">
+        <a class="btn btn-emerald" href="/visit/">Book a visit</a>
+        <a class="btn btn-secondary" href="/shop/">See available units</a>
+        <a class="btn btn-secondary" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+        <a class="btn btn-secondary" data-text-btn hidden>Text us</a>
       </div>
-      <div class="hero-visual">
-        <img src="/photos/warehouse/warehouse-01.jpg" alt="Furniture stored at the Plush Haus warehouse in Orange, CA" />
+      <div class="chip-row">
+        <span class="chip-trust">Appointment-only warehouse</span>
+        <span class="chip-trust">All sales final</span>
+        <span class="chip-trust">Cash, Zelle, or Venmo</span>
+        <span class="chip-trust">Delivery quoted by distance</span>
       </div>
     </div>
   </header>
 
   <section>
     <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Same couch, way less</span>
+        <h2>Same listing. Warehouse price.</h2>
+        <p>These numbers come from a real unit in our catalog: the retail figure on the listing, and the price we are asking for that exact couch.</p>
+      </div>
+      <div id="price-compare" data-inventory-root></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why so much less?</span>
+        <h2>These couches cannot go back out as new.</h2>
+        <p>When a sectional comes back to Costco as a return, sits as open-box, or lands in an overstock or liquidation load, it cannot be sold as brand-new retail. We buy those loads, inspect the units, and pass the lower cost through.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Where our couches come from</span>
+        <h2>Returns, open-box, and liquidation loads.</h2>
+        <p>We do not sell brand-new factory stock, and we do not sell display models. Inventory comes from two places.</p>
+      </div>
+      <div class="source-grid">
+        <article class="panel">
+          <h3>Costco returns and open-box</h3>
+          <p>Pieces that came back after purchase, or boxes that were opened and can no longer be sold as new. Condition varies by unit, and we note what we know.</p>
+        </article>
+        <article class="panel">
+          <h3>B-Stock liquidation loads</h3>
+          <p>Used units from liquidation loads. We inspect them before they go on the list. Wear, marks, and missing certainty stay on the listing.</p>
+        </article>
+        <article class="panel">
+          <h3>One physical unit each</h3>
+          <p>Every card is a specific couch with its own Unit ID. When it sells, that exact piece is gone. New loads arrive regularly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="condition">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Condition guide</span>
+        <h2>Three grades. Plain English.</h2>
+        <p>When a grade is confirmed, it shows as a badge on the shop card and the unit page. Tap or hover the badge for the short definition. If a unit still needs a check, we leave the grade off.</p>
+      </div>
+      <div class="condition-grid">
+        <article class="panel"><span class="badge badge-open">Grade A</span><h3>Grade A – Like New</h3><p>Open-box or barely used, with no meaningful wear.</p></article>
+        <article class="panel"><span class="badge badge-light">Grade B</span><h3>Grade B – Excellent</h3><p>Light use. Any small mark is noted on the listing.</p></article>
+        <article class="panel"><span class="badge badge-visible">Grade C</span><h3>Grade C – Good</h3><p>Visible wear. Still fully functional, and priced for it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
       <div class="catalog-header">
         <div class="section-head" style="margin-bottom:0;">
-          <span class="eyebrow">Available now</span>
-          <h2>Featured warehouse units</h2>
+          <span class="eyebrow">Every couch is one of one</span>
+          <h2>The listing is the actual unit.</h2>
           <p id="inventory-count">Loading inventory…</p>
+          <p>Condition and flaws go on the listing when we have them. New loads arrive regularly, so what is here today may be gone after the next visit window.</p>
         </div>
         <a class="btn btn-secondary" href="/shop/">Shop the warehouse</a>
       </div>
@@ -101,17 +160,28 @@
     </div>
   </section>
 
-  <section id="condition">
+  <section class="band">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Condition guide</span>
-        <h2>Three tiers. Plain English.</h2>
-        <p>Every graded listing uses the same condition language so you know what you are paying for before your warehouse visit.</p>
+        <span class="eyebrow">Plush Haus vs buying new</span>
+        <h2>A straight comparison.</h2>
+        <p>Only the differences we can stand behind.</p>
       </div>
-      <div class="condition-grid">
-        <article class="panel"><span class="badge badge-new">New / Open Box</span><h3>Fresh unit, opened for photos or inspection</h3><p>The piece is new or essentially unused. Packaging may be open.</p></article>
-        <article class="panel"><span class="badge badge-bgrade">B-Grade</span><h3>Light wear or a minor cosmetic mark</h3><p>The unit is fully usable. We note the mark and price it below open-box.</p></article>
-        <article class="panel"><span class="badge badge-worn">Heavily Worn / Clearance</span><h3>Visible wear, priced to move</h3><p>These units are clearance pieces: still functional, clearly marked, and discounted.</p></article>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr><th></th><th>Plush Haus</th><th>Buying new / big-box</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td>Warehouse price on that unit. When the listing has a retail figure, you can see the gap.</td><td>Full retail for a new piece.</td></tr>
+            <tr><td>What you get</td><td>The actual unit in the photos and notes.</td><td>A new unit of that model, usually still to be delivered.</td></tr>
+            <tr><td>Seeing it first</td><td>Book a visit. We pull the piece out at the warehouse.</td><td>You may sit on a floor model, then wait for your order.</td></tr>
+            <tr><td>Timing</td><td>Pickup after a confirmed appointment, or delivery quoted by distance.</td><td>Often a shipping or delivery window.</td></tr>
+            <tr><td>Condition</td><td>Grade and notes when confirmed. Returns, open-box, and used liquidation units.</td><td>Sold as new.</td></tr>
+            <tr><td>Payment</td><td>Cash, Zelle, or Venmo.</td><td>Typically card and store financing.</td></tr>
+            <tr><td>Returns</td><td>All sales are final.</td><td>Store return windows vary.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -119,34 +189,65 @@
   <section>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Pickup and delivery</span>
-        <h2>See it, pay, take it home.</h2>
+        <span class="eyebrow">Real houses</span>
+        <h2>You do not need a $4,000 couch.</h2>
+        <p>You need one that can live in your house.</p>
       </div>
-      <div class="why-grid">
-        <article class="panel"><h3>1. Shop the warehouse list</h3><p>Each card is one physical unit with its own Unit ID and price.</p></article>
-        <article class="panel"><h3>2. Book a visit</h3><p>We're a warehouse, not a showroom. Book an appointment and we'll pull the piece out so you can see it first.</p></article>
-        <article class="panel"><h3>3. Pay and pick up</h3><p>Pay with cash, Zelle, or Venmo. Pick up in Orange after your appointment is confirmed, or ask about delivery for an added fee.</p></article>
+      <div class="life-grid">
+        <article class="life-card"><h3>Kids are going to happen</h3><p>Snacks, forts, and the occasional marker. Paying warehouse pricing leaves more room for the rest of the room.</p></article>
+        <article class="life-card"><h3>The dog already chose a corner</h3><p>If the couch is about to get a favorite dent, a name-brand sectional at a lower price is the practical buy.</p></article>
+        <article class="life-card"><h3>Tired of waiting on a delivery window</h3><p>These units are already in Orange. Book a visit, see the piece, and take it home or ask for a delivery quote.</p></article>
+        <article class="life-card"><h3>Retail feels high. Marketplace feels risky.</h3><p>We sit in the middle: name-brand couches, listed one by one, with condition notes when we have them.</p></article>
       </div>
     </div>
   </section>
 
+  <!-- Founder story slot: leave commented until Mark provides the story.
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our story</span>
+        <h2>Founder story goes here.</h2>
+      </div>
+    </div>
+  </section>
+  -->
+
   <section id="reviews-section" hidden>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Buyer notes</span>
-        <h2>What buyers say</h2>
-        <p><a id="google-review-link" href="#" hidden>Read Google reviews</a></p>
+        <span class="eyebrow">Facebook reviews</span>
+        <h2>What buyers posted</h2>
+        <p>Reviews appear here after they are added to the site.</p>
       </div>
       <div class="condition-grid" id="reviews-grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="visit">
+    <div class="container visit-cta">
+      <div>
+        <span class="eyebrow">Visit the warehouse</span>
+        <h2>Book a visit. We pull the piece out.</h2>
+        <p class="lede" style="margin:12px 0 18px;">We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit. Orange, CA — exact address sent once your appointment is confirmed.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-emerald" href="/visit/">Book a visit</a>
+          <a class="btn btn-secondary" href="/shop/">See available units</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Before you come</h3>
+        <p>Bring room measurements and doorway width. Pay with cash, Zelle, or Venmo. All sales are final. Delivery is available and quoted by distance.</p>
+      </div>
     </div>
   </section>
 
   <section id="service-area">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Orange County service area</span>
+        <span class="eyebrow">Orange County</span>
         <h2>Pickup in Orange. Delivery across OC.</h2>
-        <p>Buyers come to the warehouse from across Orange County by appointment. Delivery is available for an added fee.</p>
+        <p>Buyers come to the warehouse from across Orange County by appointment. Delivery is quoted by distance.</p>
       </div>
       <div class="area-grid">
         <a class="area-chip" href="/oc/orange/">Orange</a>
@@ -180,16 +281,16 @@
         <p class="faq-a">Visits are by appointment only. Book a visit and we'll confirm a time, then send the address.</p>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">Can I buy online?</summary>
-        <p class="faq-a">Not yet. Book a visit to see a unit first. Pay with cash, Zelle, or Venmo.</p>
-      </details>
-      <details class="faq-item">
         <summary class="faq-q">Do you deliver?</summary>
-        <p class="faq-a">Yes. Pickup is at the Orange warehouse after your appointment is confirmed. Local delivery is available for an added fee.</p>
+        <p class="faq-a">Yes. Pickup is at the Orange warehouse after your appointment is confirmed. Delivery is available and quoted by distance.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What is the sales policy?</summary>
         <p class="faq-a">All sales are final. Please inspect your piece at pickup or book a warehouse visit to see it first.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What do the condition grades mean?</summary>
+        <p class="faq-a">Grade A – Like New: open-box or barely used, with no meaningful wear. Grade B – Excellent: light use, and any small mark is noted on the listing. Grade C – Good: visible wear, still fully functional, and priced for it. If a unit still needs a check, we leave the grade off.</p>
       </details>
     </div>
   </section>
@@ -205,16 +306,17 @@
   <footer>
     <div class="container">
       <div class="foot-grid">
-        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA. By appointment only.</p></div>
+        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Name-brand sectionals and couches from our Orange, CA warehouse. By appointment only.</p></div>
         <div class="foot-col"><h4>Pages</h4><ul><li><a href="/shop/">Shop</a></li><li><a href="/visit/">Book a Visit</a></li><li><a href="/about/">About</a></li></ul></div>
         <div class="foot-col"><h4>Warehouse</h4><ul><li>Orange, CA — exact address sent once your appointment is confirmed.</li><li>By appointment only</li></ul></div>
-        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a href="/visit/">Book a visit</a></li><li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li><li><a href="mailto:hello@theplushhaus.com">hello@theplushhaus.com</a></li></ul></div>
+        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a data-text-btn hidden>Text us</a></li><li><a href="/visit/">Book a visit</a></li><li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li><li><a href="mailto:hello@theplushhaus.com">hello@theplushhaus.com</a></li></ul></div>
       </div>
       <div class="foot-bottom"><span>&copy; 2026 Plush Haus. All rights reserved.</span><span>theplushhaus.com</span></div>
     </div>
   </footer>
   <div class="mobile-cta">
     <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+    <a class="btn btn-secondary" data-text-btn hidden>Text us</a>
     <a class="btn btn-primary" href="/visit/">Book a visit</a>
   </div>
   <script src="/js/config.js"></script>

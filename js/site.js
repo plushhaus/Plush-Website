@@ -4,18 +4,48 @@
     email: "hello@theplushhaus.com",
     inventoryUrl: "/data/inventory.json",
     reviewsUrl: "/data/reviews.json",
+    sampleReviewsUrl: "/data/reviews.sample.json",
     configUrl: "/data/config.json"
   };
   var WAREHOUSE_NOTE = "We're a warehouse, not a showroom. Visits are by appointment only — most pieces are stored and get pulled out for your visit.";
   var ADDRESS_NOTE = "Orange, CA — exact address sent once your appointment is confirmed.";
-
-  var CONDITION_CLASS = {
-    "New / Open Box": "badge-new",
-    "B-Grade": "badge-bgrade",
-    "Heavily Worn": "badge-worn",
-    "Used - Good": "badge-used"
-  };
   var PLACEHOLDER = "photos/placeholders/photo-coming-soon.svg";
+
+  var GRADES = {
+    "Grade A – Like New": {
+      id: "Grade A – Like New",
+      short: "Grade A",
+      badgeClass: "badge-open",
+      definition: "Open-box or barely used, with no meaningful wear."
+    },
+    "Grade B – Excellent": {
+      id: "Grade B – Excellent",
+      short: "Grade B",
+      badgeClass: "badge-light",
+      definition: "Light use. Any small mark is noted on the listing."
+    },
+    "Grade C – Good": {
+      id: "Grade C – Good",
+      short: "Grade C",
+      badgeClass: "badge-visible",
+      definition: "Visible wear. Still fully functional, and priced for it."
+    }
+  };
+  var GRADE_ALIASES = {
+    "Grade A – Like New": "Grade A – Like New",
+    "Grade A": "Grade A – Like New",
+    "New / Open Box": "Grade A – Like New",
+    "Open-box": "Grade A – Like New",
+    "Grade B – Excellent": "Grade B – Excellent",
+    "Grade B": "Grade B – Excellent",
+    "B-Grade": "Grade B – Excellent",
+    "Used - Good": "Grade B – Excellent",
+    "Light wear": "Grade B – Excellent",
+    "Grade C – Good": "Grade C – Good",
+    "Grade C": "Grade C – Good",
+    "Heavily Worn": "Grade C – Good",
+    "Visible wear": "Grade C – Good"
+  };
 
   function escapeHtml(str) {
     return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
@@ -52,16 +82,69 @@
     return Math.round((1 - unit.price / unit.retailPrice) * 100);
   }
 
+  function resolveGrade(unit) {
+    if (!unit || unit.hideConditionBadge) return null;
+    var raw = unit.condition;
+    if (raw == null || raw === "" || raw === "Needs Check") return null;
+    var mapped = GRADE_ALIASES[raw] || (GRADES[raw] ? raw : null);
+    return mapped && GRADES[mapped] ? GRADES[mapped] : null;
+  }
+
   function conditionBadge(unit) {
-    if (!unit || unit.hideConditionBadge || !unit.condition) return "";
-    var cls = CONDITION_CLASS[unit.condition] || "badge-sold";
-    var label = unit.condition === "Heavily Worn" ? "Heavily Worn / Clearance" : unit.condition;
-    return '<span class="badge ' + cls + '">' + escapeHtml(label) + "</span>";
+    var grade = resolveGrade(unit);
+    if (!grade) return "";
+    return (
+      '<button type="button" class="badge badge-grade ' + grade.badgeClass +
+      '" data-grade-tip aria-expanded="false" aria-label="' + escapeHtml(grade.id + ". " + grade.definition) + '">' +
+      escapeHtml(grade.short) +
+      '<span class="grade-tip"><strong>' + escapeHtml(grade.id) + "</strong><br>" + escapeHtml(grade.definition) + "</span></button>"
+    );
+  }
+
+  function bindGradeTips(root) {
+    (root || document).querySelectorAll("[data-grade-tip]").forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var open = btn.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll("[data-grade-tip]").forEach(function (other) {
+          other.setAttribute("aria-expanded", "false");
+        });
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+    });
   }
 
   function messengerUrl() {
     var cfg = window.PLUSH_CONFIG || {};
     return String(cfg.MESSENGER_URL || cfg.messengerUrl || "").trim();
+  }
+
+  function textNumber() {
+    var cfg = window.PLUSH_CONFIG || {};
+    return String(cfg.TEXT_NUMBER || cfg.textNumber || "").trim();
+  }
+
+  function digitsOnly(value) {
+    return String(value || "").replace(/[^\d+]/g, "");
+  }
+
+  function formatPhone(value) {
+    var digits = String(value || "").replace(/\D/g, "");
+    if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
+    if (digits.length === 10) {
+      return digits.slice(0, 3) + "." + digits.slice(3, 6) + "." + digits.slice(6);
+    }
+    return value;
+  }
+
+  function smsHref(unit) {
+    var number = digitsOnly(textNumber());
+    if (!number) return "";
+    var body = unit && unit.model && unit.unitId
+      ? "Hi, is the " + unit.model + " " + unit.unitId + " still available?"
+      : "Hi, I have a question about a couch at Plush Haus.";
+    return "sms:" + number + "?body=" + encodeURIComponent(body);
   }
 
   function visitHref(unit) {
@@ -72,13 +155,16 @@
   function contactButtons(unit) {
     var msg = messengerUrl();
     var book = visitHref(unit);
+    var text = smsHref(unit);
+    var bits = [];
     if (msg) {
-      return [
-        '<a class="btn btn-emerald" href="' + escapeHtml(msg) + '" target="_blank" rel="noopener">Message us on Facebook</a>',
-        '<a class="btn btn-secondary" href="' + book + '">Book a visit</a>'
-      ].join("");
+      bits.push('<a class="btn btn-emerald" href="' + escapeHtml(msg) + '" target="_blank" rel="noopener">Message us on Facebook</a>');
     }
-    return '<a class="btn btn-emerald" href="' + book + '">Book a visit</a>';
+    bits.push('<a class="btn ' + (msg ? "btn-secondary" : "btn-emerald") + '" href="' + book + '">Book a visit</a>');
+    if (text) {
+      bits.push('<a class="btn btn-secondary" href="' + escapeHtml(text) + '">Text us</a>');
+    }
+    return bits.join("");
   }
 
   function applyContactCtas() {
@@ -94,11 +180,35 @@
         el.removeAttribute("href");
       }
     });
+    applyTextCtas();
     document.querySelectorAll(".mobile-cta").forEach(function (bar) {
       var visible = Array.prototype.filter.call(bar.querySelectorAll("a, button"), function (el) {
         return !el.hidden;
       });
-      bar.setAttribute("data-count", String(visible.length));
+      bar.setAttribute("data-count", String(Math.max(visible.length, 1)));
+    });
+  }
+
+  function applyTextCtas(unit) {
+    var href = smsHref(unit);
+    var number = textNumber();
+    document.querySelectorAll("[data-text-btn]").forEach(function (el) {
+      if (href) {
+        el.hidden = false;
+        el.href = href;
+      } else {
+        el.hidden = true;
+        el.removeAttribute("href");
+      }
+    });
+    document.querySelectorAll("[data-text-number]").forEach(function (el) {
+      if (number) {
+        el.hidden = false;
+        el.textContent = formatPhone(number);
+      } else {
+        el.hidden = true;
+        el.textContent = "";
+      }
     });
   }
 
@@ -125,6 +235,10 @@
     return units.find(function (unit) { return String(unit.unitId).toLowerCase() === needle; }) || null;
   }
 
+  function sampleReviewsEnabled() {
+    return new URLSearchParams(window.location.search).get("sampleReviews") === "1";
+  }
+
   function loadJson(url) {
     return fetch(url, { cache: "no-store" }).then(function (res) {
       if (!res.ok) throw new Error("Could not load " + url);
@@ -133,9 +247,10 @@
   }
 
   function loadSiteData() {
+    var reviewsUrl = sampleReviewsEnabled() ? CONFIG.sampleReviewsUrl : CONFIG.reviewsUrl;
     return Promise.all([
       loadJson(CONFIG.inventoryUrl),
-      loadJson(CONFIG.reviewsUrl).catch(function () { return []; }),
+      loadJson(reviewsUrl).catch(function () { return []; }),
       loadJson(CONFIG.configUrl).catch(function () { return window.PLUSH_CONFIG || {}; })
     ]).then(function (parts) {
       var fileConfig = parts[2] || {};
@@ -143,6 +258,7 @@
       return {
         units: parts[0],
         reviews: Array.isArray(parts[1]) ? parts[1] : [],
+        sampleReviews: sampleReviewsEnabled(),
         config: {
           guaranteeText: fileConfig.guaranteeText != null ? fileConfig.guaranteeText : inline.guaranteeText,
           googleReviewUrl: fileConfig.googleReviewUrl || inline.googleReviewUrl || ""
@@ -215,14 +331,14 @@
     var meta = [unit.unitId, unit.brand, unit.color, unit.type || unit.category].filter(Boolean).join(" · ");
     return [
       '<article class="card" data-unit="' + escapeHtml(unit.unitId) + '">',
-        '<a class="card-media" href="' + productUrl(unit) + '">',
+        '<div class="card-media">',
           '<div class="card-badges">',
             conditionBadge(unit),
             unit.status === "Pending" ? '<span class="badge badge-pending">Sale Pending</span>' : "",
             save && unit.status !== "Pending" ? '<span class="badge badge-save">' + save + "% off retail</span>" : "",
           "</div>",
-          '<img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model) + '" loading="lazy">',
-        "</a>",
+          '<a href="' + productUrl(unit) + '"><img src="' + escapeHtml(coverPhoto(unit)) + '" alt="' + escapeHtml(unit.model) + '" loading="lazy"></a>',
+        "</div>",
         cardThumbs(unit),
         '<div class="card-body">',
           "<h3>" + escapeHtml(unit.model) + "</h3>",
@@ -244,7 +360,10 @@
       if (unit.status !== "Available" && unit.status !== "Pending") return false;
       if (state.category !== "All" && unit.category !== state.category) return false;
       if (state.type !== "All" && (unit.type || unit.category) !== state.type) return false;
-      if (state.condition !== "All" && (unit.hideConditionBadge || unit.condition !== state.condition)) return false;
+      if (state.condition !== "All") {
+        var grade = resolveGrade(unit);
+        if (!grade || (grade.id !== state.condition && grade.short !== state.condition)) return false;
+      }
       if (state.minPrice !== "" && (!hasPrice(unit) || unit.price < Number(state.minPrice))) return false;
       if (state.maxPrice !== "" && (!hasPrice(unit) || unit.price > Number(state.maxPrice))) return false;
       if (!q) return true;
@@ -265,38 +384,104 @@
     el.textContent = c.available + " Available · " + c.pending + " Sale Pending";
   }
 
+  function facebookIcon() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>';
+  }
+
   function reviewCard(review) {
+    var source = review.source || "Facebook";
+    var name = review.name || "";
+    var date = review.date || "";
+    var link = review.link || review.url || "";
+    var sourceMarkup = link
+      ? '<a class="review-source" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + facebookIcon() + escapeHtml(source) + "</a>"
+      : '<span class="review-source">' + facebookIcon() + escapeHtml(source) + "</span>";
     return [
       '<article class="panel review-card">',
-        review.rating ? '<p class="card-meta">' + escapeHtml(String(review.rating)) + " / 5</p>" : "",
+        sourceMarkup,
         "<p>" + escapeHtml(review.text || review.quote || "") + "</p>",
-        review.name ? '<p class="card-meta">' + escapeHtml(review.name) + "</p>" : "",
+        '<p class="card-meta">' + escapeHtml([name, date].filter(Boolean).join(" · ")) + "</p>",
       "</article>"
     ].join("");
   }
 
-  function renderReviews(reviews, config, compact) {
+  function renderReviews(reviews, config, compact, sample) {
     var section = document.getElementById("reviews-section");
     var grid = document.getElementById("reviews-grid");
-    var google = document.getElementById("google-review-link");
     var usable = (reviews || []).filter(function (review) {
       return review && (review.text || review.quote);
     });
-    if (google) {
-      if (config.googleReviewUrl) {
-        google.hidden = false;
-        google.href = config.googleReviewUrl;
-      } else {
-        google.hidden = true;
-      }
-    }
     if (!section || !grid) return;
     if (!usable.length) {
       section.hidden = true;
       return;
     }
     section.hidden = false;
+    var note = section.querySelector("[data-sample-note]");
+    if (sample) {
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "sample-note";
+        note.setAttribute("data-sample-note", "true");
+        note.textContent = "Sample layout preview only. These are fake entries, not real customer reviews.";
+        section.querySelector(".container").insertBefore(note, grid);
+      }
+    } else if (note) {
+      note.remove();
+    }
     grid.innerHTML = usable.slice(0, compact ? 2 : usable.length).map(reviewCard).join("");
+  }
+
+  function pickCompareUnit(units) {
+    var preferred = findUnit(units, "PH-023");
+    if (preferred && preferred.status === "Available" && hasPrice(preferred) && preferred.retailPrice) return preferred;
+    return units.find(function (unit) {
+      return unit.status === "Available" && hasPrice(unit) && unit.retailPrice && unit.photos && unit.photos.length;
+    }) || units.find(function (unit) {
+      return unit.status === "Available" && hasPrice(unit) && unit.retailPrice;
+    }) || null;
+  }
+
+  function maxSavePercent(units) {
+    return units.reduce(function (max, unit) {
+      if (unit.status !== "Available") return max;
+      return Math.max(max, savingsPercent(unit));
+    }, 0);
+  }
+
+  function renderCompare(units) {
+    var root = document.getElementById("price-compare");
+    if (!root) return;
+    var unit = pickCompareUnit(units);
+    if (!unit) {
+      root.innerHTML = "<p>Current warehouse prices are listed on each unit. Book a visit to see a piece in person.</p>";
+      return;
+    }
+    var save = savingsAmount(unit);
+    var photo = coverPhoto(unit);
+    root.innerHTML = [
+      '<div class="compare-layout">',
+        photo ? '<div class="hero-visual compare-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(unit.model) + '"></div>' : "",
+        '<div>',
+          '<div class="compare-grid">',
+            '<article class="price-card">',
+              '<p class="kicker">Retail on this listing</p>',
+              "<h3>" + escapeHtml(unit.model) + "</h3>",
+              '<p class="big">' + formatPrice(unit.retailPrice) + "</p>",
+              "<p>This is the retail figure stored on unit " + escapeHtml(unit.unitId) + ".</p>",
+            "</article>",
+            '<article class="price-card ours">',
+              '<p class="kicker">Our warehouse price</p>',
+              "<h3>" + escapeHtml(unit.model) + "</h3>",
+              '<p class="big">' + formatPrice(unit.price) + "</p>",
+              save ? '<span class="save-pill">You keep ' + formatPrice(save) + "</span>" : "",
+              '<p style="margin-top:12px;"><a href="' + productUrl(unit) + '">See this actual unit →</a></p>',
+            "</article>",
+          "</div>",
+          '<p class="card-meta" style="margin-top:14px;">Photo and prices are from the live listing for ' + escapeHtml(unit.unitId) + ". Each card is one physical couch.</p>",
+        "</div>",
+      "</div>"
+    ].join("");
   }
 
   function initNav() {
@@ -311,13 +496,18 @@
 
   function initHome(data) {
     renderCount(document.getElementById("inventory-count"), data.units);
+    var maxSave = maxSavePercent(data.units);
+    var saveEl = document.getElementById("hero-save");
+    if (saveEl && maxSave) saveEl.textContent = "Current available units go up to " + maxSave + "% off the listed retail.";
+    renderCompare(data.units);
     var grid = document.getElementById("featured-grid");
     if (grid) {
-      var featured = data.units.filter(function (u) { return u.status === "Available"; }).slice(0, 6);
-      grid.innerHTML = featured.map(cardHTML).join("");
+      var available = data.units.filter(function (u) { return u.status === "Available"; });
+      grid.innerHTML = available.map(cardHTML).join("");
       bindCardGalleries(grid);
+      bindGradeTips(grid);
     }
-    renderReviews(data.reviews, data.config, false);
+    renderReviews(data.reviews, data.config, false, data.sampleReviews);
   }
 
   function fillTypeOptions(units) {
@@ -350,7 +540,9 @@
     };
     var params = new URLSearchParams(window.location.search);
     if (params.get("cat")) state.category = params.get("cat");
-    if (params.get("condition")) state.condition = params.get("condition");
+    if (params.get("condition")) {
+      state.condition = GRADE_ALIASES[params.get("condition")] || params.get("condition");
+    }
     fillTypeOptions(data.units);
 
     function syncPills() {
@@ -372,6 +564,7 @@
       }
       grid.innerHTML = items.map(cardHTML).join("");
       bindCardGalleries(grid);
+      bindGradeTips(grid);
     }
 
     document.querySelectorAll("[data-filter-cat]").forEach(function (btn) {
@@ -452,6 +645,21 @@
     }
   }
 
+  function conditionGuideHTML() {
+    return [
+      '<section class="panel product-block" id="condition-guide">',
+        "<h2>Condition guide</h2>",
+        "<p>When a grade is confirmed, we use one of these three labels. Tap a badge for the short definition.</p>",
+        '<div class="condition-grid" style="margin-top:12px;">',
+          Object.keys(GRADES).map(function (key) {
+            var grade = GRADES[key];
+            return '<article><span class="badge ' + grade.badgeClass + '">' + escapeHtml(grade.short) + "</span><h3 style=\"margin-top:8px;\">" + escapeHtml(grade.id) + "</h3><p>" + escapeHtml(grade.definition) + "</p></article>";
+          }).join(""),
+        "</div>",
+      "</section>"
+    ].join("");
+  }
+
   function initProduct(data) {
     var root = document.getElementById("product-root");
     if (!root) return;
@@ -472,6 +680,7 @@
     var save = savingsAmount(unit);
     var sold = unit.status === "Sold";
     var pending = unit.status === "Pending";
+    var grade = resolveGrade(unit);
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function (src, i) {
           return '<button class="thumb" data-photo="' + escapeHtml(src) + '" aria-current="' + (i === 0 ? "true" : "false") + '"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(unit.model) + " photo " + (i + 1) + '"></button>';
@@ -518,7 +727,7 @@
             specRow("Brand", unit.brand),
             specRow("Type", unit.type),
             specRow("Costco item", unit.costcoItem),
-            unit.hideConditionBadge ? "" : specRow("Condition", unit.condition),
+            grade ? specRow("Condition", grade.id) : "",
             specRow("Dimensions", unit.dimensions),
             specRow("Materials", unit.materials),
             specRow("Pieces", unit.pieces),
@@ -540,20 +749,23 @@
           "</section>",
           '<section class="panel product-block">',
             "<h2>Pickup, delivery, and payment</h2>",
-            "<p>Pickup is at our Orange warehouse after your appointment is confirmed. " + ADDRESS_NOTE + " Local delivery is available for an added fee. We accept cash, Zelle, and Venmo.</p>",
+            "<p>Pickup is at our Orange warehouse after your appointment is confirmed. " + ADDRESS_NOTE + " Delivery is available and quoted by distance. We accept cash, Zelle, and Venmo. All sales are final.</p>",
           "</section>",
+          conditionGuideHTML(),
           guarantee,
         "</div>",
       "</div></div></section>",
       related.length
         ? '<section class="product-related"><div class="container"><div class="section-head"><h2>More like this</h2></div><div class="product-grid" id="related-grid">' + related.map(cardHTML).join("") + "</div></div></section>"
         : "",
-      '<section id="reviews-section" class="product-related" hidden><div class="container"><div class="section-head"><h2>What buyers say</h2><p><a id="google-review-link" href="#" hidden>Read Google reviews</a></p></div><div class="condition-grid" id="reviews-grid"></div></div></section>'
+      '<section id="reviews-section" class="product-related" hidden><div class="container"><div class="section-head"><h2>Facebook reviews</h2></div><div class="condition-grid" id="reviews-grid"></div></div></section>'
     ].join("");
 
     bindGallery(root, photos);
     bindCardGalleries(document.getElementById("related-grid"));
-    renderReviews(data.reviews, data.config, true);
+    bindGradeTips(root);
+    applyTextCtas(unit);
+    renderReviews(data.reviews, data.config, true, data.sampleReviews);
   }
 
   function initVisit() {
@@ -563,7 +775,10 @@
     unitField.value = unitId;
     loadJson(CONFIG.inventoryUrl).then(function (units) {
       var unit = findUnit(units, unitId);
-      if (unit) unitField.value = unit.unitId + " — " + unit.model;
+      if (unit) {
+        unitField.value = unit.unitId + " — " + unit.model;
+        applyTextCtas(unit);
+      }
     }).catch(function () {});
   }
 
@@ -578,13 +793,23 @@
     applyContactCtas();
     var page = document.body.getAttribute("data-page");
     if (page === "visit") initVisit();
-    if (!page || page === "about" || page === "visit" || page === "city") return;
+    if (page === "home" || page === "product") {
+      loadSiteData()
+        .then(function (data) {
+          if (!Array.isArray(data.units)) throw new Error("Inventory file is not a list of units");
+          if (page === "home") initHome(data);
+          if (page === "product") initProduct(data);
+        })
+        .catch(function (err) {
+          showError(err.message || "Unknown error");
+        });
+      return;
+    }
+    if (!page || page === "about" || page === "visit" || page === "city" || page === "thanks") return;
     loadSiteData()
       .then(function (data) {
         if (!Array.isArray(data.units)) throw new Error("Inventory file is not a list of units");
-        if (page === "home") initHome(data);
         if (page === "shop") initShop(data);
-        if (page === "product") initProduct(data);
       })
       .catch(function (err) {
         showError(err.message || "Unknown error");

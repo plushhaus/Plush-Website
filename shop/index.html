@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body data-page="shop">
@@ -25,7 +25,9 @@
       </ul>
       <div class="nav-cta">
         <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
-        <a class="btn btn-secondary" href="/visit/">Book a visit</a>
+        <a class="btn btn-secondary" data-text-btn hidden>Text us</a>
+        <span class="text-number" data-text-number hidden></span>
+        <a class="btn btn-emerald" href="/visit/">Book a visit</a>
         <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -57,11 +59,10 @@
         <button class="filter-pill" data-filter-cat="Other" aria-pressed="false">Other</button>
       </div>
       <div class="filter-row" role="group" aria-label="Condition">
-        <button class="chip" data-filter-condition="All" aria-pressed="true">All conditions</button>
-        <button class="chip" data-filter-condition="New / Open Box" aria-pressed="false">New / Open Box</button>
-        <button class="chip" data-filter-condition="B-Grade" aria-pressed="false">B-Grade</button>
-        <button class="chip" data-filter-condition="Heavily Worn" aria-pressed="false">Heavily Worn / Clearance</button>
-        <button class="chip" data-filter-condition="Used - Good" aria-pressed="false">Used - Good</button>
+        <button class="chip" data-filter-condition="All" aria-pressed="true">All grades</button>
+        <button class="chip" data-filter-condition="Grade A" aria-pressed="false">Grade A</button>
+        <button class="chip" data-filter-condition="Grade B" aria-pressed="false">Grade B</button>
+        <button class="chip" data-filter-condition="Grade C" aria-pressed="false">Grade C</button>
       </div>
       <div class="filter-row">
         <label class="sr-only" for="search-input">Search inventory</label>
@@ -89,19 +90,35 @@
     </div>
   </section>
 
+  <section class="band" id="condition">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Condition guide</span>
+        <h2>Three grades. Plain English.</h2>
+        <p>Tap a badge on a card for the short definition. Units that still need a check show no grade.</p>
+      </div>
+      <div class="condition-grid">
+        <article class="panel"><span class="badge badge-open">Grade A</span><h3>Grade A – Like New</h3><p>Open-box or barely used, with no meaningful wear.</p></article>
+        <article class="panel"><span class="badge badge-light">Grade B</span><h3>Grade B – Excellent</h3><p>Light use. Any small mark is noted on the listing.</p></article>
+        <article class="panel"><span class="badge badge-visible">Grade C</span><h3>Grade C – Good</h3><p>Visible wear. Still fully functional, and priced for it.</p></article>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container">
       <div class="foot-grid">
-        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Warehouse-direct Costco and open-box furniture in Orange, CA. By appointment only.</p></div>
+        <div class="foot-brand"><a href="/" class="logo">Plush <span>Haus</span></a><p>Name-brand sectionals and couches from our Orange, CA warehouse. By appointment only.</p></div>
         <div class="foot-col"><h4>Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/visit/">Book a Visit</a></li><li><a href="/about/">About</a></li></ul></div>
         <div class="foot-col"><h4>Warehouse</h4><ul><li>Orange, CA — exact address sent once your appointment is confirmed.</li><li>By appointment only</li></ul></div>
-        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a href="/visit/">Book a visit</a></li><li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li></ul></div>
+        <div class="foot-col"><h4>Contact</h4><ul><li><a data-messenger-btn href="/visit/" hidden>Message us on Facebook</a></li><li><a data-text-btn hidden>Text us</a></li><li><a href="/visit/">Book a visit</a></li><li><a href="https://instagram.com/theplushhaus" target="_blank" rel="noopener">@theplushhaus</a></li></ul></div>
       </div>
       <div class="foot-bottom"><span>&copy; 2026 Plush Haus. All rights reserved.</span><span>theplushhaus.com</span></div>
     </div>
   </footer>
   <div class="mobile-cta">
     <a class="btn btn-emerald" data-messenger-btn href="/visit/" hidden>Message us on Facebook</a>
+    <a class="btn btn-secondary" data-text-btn hidden>Text us</a>
     <a class="btn btn-primary" href="/visit/">Book a visit</a>
   </div>
   <script src="/js/config.js"></script>
