@@ -427,7 +427,14 @@
     "hideConditionBadge": false,
     "price": 1000,
     "status": "Available",
-    "photos": [],
+    "photos": [
+      "photos/inventory/fallon/new-01-main.jpg",
+      "photos/inventory/fallon/new-02-open-front.jpg",
+      "photos/inventory/fallon/new-03-open-left-angle.jpg",
+      "photos/inventory/fallon/new-04-open-right-angle.jpg",
+      "photos/inventory/fallon/new-05-compact-high-angle.jpg",
+      "photos/inventory/fallon/new-06-compact-front.jpg"
+    ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
     "retailPrice": 1400
