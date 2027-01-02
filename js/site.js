@@ -451,23 +451,27 @@
     var save = savingsAmount(unit);
     var photo = coverPhoto(unit);
     root.innerHTML = [
-      '<div class="compare-grid">',
-        '<article class="price-card">',
-          '<p class="kicker">Retail on this listing</p>',
-          "<h3>" + escapeHtml(unit.model) + "</h3>",
-          '<p class="big">' + formatPrice(unit.retailPrice) + "</p>",
-          "<p>This is the retail figure stored on unit " + escapeHtml(unit.unitId) + ".</p>",
-        "</article>",
-        '<article class="price-card ours">',
-          '<p class="kicker">Our warehouse price</p>',
-          "<h3>" + escapeHtml(unit.model) + "</h3>",
-          '<p class="big">' + formatPrice(unit.price) + "</p>",
-          save ? '<span class="save-pill">You keep ' + formatPrice(save) + "</span>" : "",
-          '<p style="margin-top:12px;"><a href="' + productUrl(unit) + '">See this actual unit →</a></p>',
-        "</article>",
-      "</div>",
-      '<p class="card-meta" style="margin-top:14px;">Photo and prices are from the live listing for ' + escapeHtml(unit.unitId) + ". Each card is one physical couch.</p>",
-      photo ? '<div class="hero-visual" style="margin-top:16px;max-width:520px;"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(unit.model) + '"></div>' : ""
+      '<div class="compare-layout">',
+        photo ? '<div class="hero-visual compare-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(unit.model) + '"></div>' : "",
+        '<div>',
+          '<div class="compare-grid">',
+            '<article class="price-card">',
+              '<p class="kicker">Retail on this listing</p>',
+              "<h3>" + escapeHtml(unit.model) + "</h3>",
+              '<p class="big">' + formatPrice(unit.retailPrice) + "</p>",
+              "<p>This is the retail figure stored on unit " + escapeHtml(unit.unitId) + ".</p>",
+            "</article>",
+            '<article class="price-card ours">',
+              '<p class="kicker">Our warehouse price</p>',
+              "<h3>" + escapeHtml(unit.model) + "</h3>",
+              '<p class="big">' + formatPrice(unit.price) + "</p>",
+              save ? '<span class="save-pill">You keep ' + formatPrice(save) + "</span>" : "",
+              '<p style="margin-top:12px;"><a href="' + productUrl(unit) + '">See this actual unit →</a></p>',
+            "</article>",
+          "</div>",
+          '<p class="card-meta" style="margin-top:14px;">Photo and prices are from the live listing for ' + escapeHtml(unit.unitId) + ". Each card is one physical couch.</p>",
+        "</div>",
+      "</div>"
     ].join("");
   }
 
@@ -485,7 +489,7 @@
     renderCount(document.getElementById("inventory-count"), data.units);
     var maxSave = maxSavePercent(data.units);
     var saveEl = document.getElementById("hero-save");
-    if (saveEl && maxSave) saveEl.textContent = "up to " + maxSave + "% off the listed retail";
+    if (saveEl && maxSave) saveEl.textContent = "Current available units go up to " + maxSave + "% off the listed retail.";
     renderCompare(data.units);
     var grid = document.getElementById("featured-grid");
     if (grid) {
