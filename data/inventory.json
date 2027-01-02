@@ -494,7 +494,14 @@
     "hideConditionBadge": false,
     "price": 1100,
     "status": "Pending",
-    "photos": [],
+    "photos": [
+      "photos/inventory/henredon-caley/new-01-main.jpg",
+      "photos/inventory/henredon-caley/new-02-right-angle-detached-ottoman.jpg",
+      "photos/inventory/henredon-caley/new-03-right-angle.jpg",
+      "photos/inventory/henredon-caley/new-04-high-angle.jpg",
+      "photos/inventory/henredon-caley/new-05-left-angle-chaise.jpg",
+      "photos/inventory/henredon-caley/new-06-front.jpg"
+    ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
     "retailPrice": 1400
