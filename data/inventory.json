@@ -439,7 +439,17 @@
     "hideConditionBadge": false,
     "price": 1350,
     "status": "Available",
-    "photos": [],
+    "photos": [
+      "photos/inventory/henredon-cream/new-01-main.jpg",
+      "photos/inventory/henredon-cream/new-02-right-angle.jpg",
+      "photos/inventory/henredon-cream/new-03-right-angle-wide.jpg",
+      "photos/inventory/henredon-cream/new-04-front-elevated.jpg",
+      "photos/inventory/henredon-cream/new-06-rear-angle.jpg",
+      "photos/inventory/henredon-cream/new-07-ottoman-detail.jpg",
+      "photos/inventory/henredon-cream/new-08-seat-front-detail.jpg",
+      "photos/inventory/henredon-cream/new-09-seat-angle-detail.jpg",
+      "photos/inventory/henredon-cream/new-10-armless-seat-detail.jpg"
+    ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
     "retailPrice": 2100
