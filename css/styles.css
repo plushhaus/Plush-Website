@@ -274,13 +274,13 @@ section { padding: 36px 0 52px; }
 .compare-photo {
   min-height: 0;
   max-height: 360px;
-  background: #fff;
+  background: #f4f1ec;
 }
 .compare-photo img {
   min-height: 0;
   height: 100%;
   object-fit: contain;
-  background: #fff;
+  background: #f4f1ec;
 }
 @media (min-width: 800px) {
   .compare-grid { grid-template-columns: 1fr 1fr; }
