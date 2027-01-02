@@ -271,8 +271,17 @@ section { padding: 36px 0 52px; }
 @media (min-width: 900px) {
   .compare-layout { grid-template-columns: 0.9fr 1.1fr; align-items: stretch; }
 }
-.compare-photo { min-height: 280px; }
-.compare-photo img { min-height: 280px; }
+.compare-photo {
+  min-height: 0;
+  max-height: 360px;
+  background: #fff;
+}
+.compare-photo img {
+  min-height: 0;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
 @media (min-width: 800px) {
   .compare-grid { grid-template-columns: 1fr 1fr; }
   .source-grid, .condition-grid, .why-grid { grid-template-columns: repeat(3, 1fr); }
