@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Sample A.",
+    "text": "SAMPLE REVIEW — not a real customer. This fake entry is only here so the Facebook reviews layout can be previewed.",
+    "date": "2026-12-01",
+    "source": "Facebook",
+    "link": ""
+  },
+  {
+    "name": "Sample B.",
+    "text": "SAMPLE REVIEW — not a real customer. Do not publish this text. It exists only for the ?sampleReviews=1 preview.",
+    "date": "2026-12-15",
+    "source": "Facebook",
+    "link": "https://www.facebook.com/"
+  }
+]
