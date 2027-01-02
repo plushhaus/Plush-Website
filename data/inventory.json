@@ -84,8 +84,15 @@
     "condition": null,
     "hideConditionBadge": true,
     "price": 1800,
-    "status": "Pending",
-    "photos": [],
+    "status": "Available",
+    "photos": [
+      "photos/inventory/rowan-leather/new-01-main.jpg",
+      "photos/inventory/rowan-leather/new-02-front-left-reclined.jpg",
+      "photos/inventory/rowan-leather/new-03-left-angle.jpg",
+      "photos/inventory/rowan-leather/new-04-right-angle.jpg",
+      "photos/inventory/rowan-leather/new-05-left-angle-leather-closeup.jpg",
+      "photos/inventory/rowan-leather/new-06-right-angle-console-detail.jpg"
+    ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
     "retailPrice": 3300
