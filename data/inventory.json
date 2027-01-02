@@ -318,7 +318,15 @@
     "hideConditionBadge": false,
     "price": 1400,
     "status": "Available",
-    "photos": [],
+    "photos": [
+      "photos/inventory/paige/new-01-main.jpg",
+      "photos/inventory/paige/new-02-left-arm-detail.jpg",
+      "photos/inventory/paige/new-03-right-arm-detail.jpg",
+      "photos/inventory/paige/new-04-corner-high-angle.jpg",
+      "photos/inventory/paige/new-05-seat-left-angle.jpg",
+      "photos/inventory/paige/new-06-angled-seats-toward-corner.jpg",
+      "photos/inventory/paige/new-07-fabric-detail.jpg"
+    ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
     "retailPrice": 2300
