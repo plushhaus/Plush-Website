@@ -200,10 +200,14 @@
     "price": 1000,
     "status": "Available",
     "photos": [
-      "photos/inventory/tisdale-beige/01-main.jpg",
-      "photos/inventory/tisdale-beige/02-warehouse.jpg",
-      "photos/inventory/tisdale-beige/03-warehouse.jpg",
-      "photos/inventory/tisdale-beige/04-warehouse.jpg"
+      "photos/inventory/tisdale-beige/new-01-main.jpg",
+      "photos/inventory/tisdale-beige/new-02-left-angle.jpg",
+      "photos/inventory/tisdale-beige/new-03-u-shaped-front.jpg",
+      "photos/inventory/tisdale-beige/new-04-lounge-front.jpg",
+      "photos/inventory/tisdale-beige/new-05-storage-left-angle.jpg",
+      "photos/inventory/tisdale-beige/new-06-storage-right-angle.jpg",
+      "photos/inventory/tisdale-beige/new-07-lounge-overhead.jpg",
+      "photos/inventory/tisdale-beige/new-08-overhead.jpg"
     ],
     "dateAdded": "2027-01-01",
     "dateSold": null,
